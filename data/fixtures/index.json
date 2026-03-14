@@ -1,0 +1,18 @@
+{
+  "mongoose": {
+    "users": 800
+  },
+  "prisma": {
+    "products": 600
+  },
+  "sequelize": {
+    "posts": 750
+  },
+  "rawSql": {
+    "orders": 1000
+  },
+  "jsonApi": {
+    "items": 500
+  },
+  "total": 3650
+}

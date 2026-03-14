@@ -1,0 +1,33 @@
+{
+  "name": "paginator",
+  "version": "1.0.0",
+  "description": "Laravel-style in-memory pagination for arrays",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "keywords": ["pagination", "array", "laravel", "node"],
+  "license": "MIT",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "npm run build && npx serve -p 3000",
+    "fixtures": "node scripts/generate-fixtures.js",
+    "web": "cd web && npm run dev -- -p 3001"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  }
+}
