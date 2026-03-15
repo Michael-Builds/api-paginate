@@ -2,6 +2,8 @@
 
 Laravel-style in-memory pagination for arrays. Use it in your return when sending data to users—in controllers, API routes, and try/catch blocks. Works with any array, regardless of ORM or database.
 
+**Why this package?** The existing [paginator](https://www.npmjs.com/package/paginator) on npm is a generic algorithm module. This one is built for **Laravel-style output** (`data`, `meta`, `links`) and **use in API returns**—configure once, pass only `route`, get ready-to-send JSON.
+
 ### Features
 
 - **Framework-agnostic** — Use with Express, Next.js, Fastify, or plain Node

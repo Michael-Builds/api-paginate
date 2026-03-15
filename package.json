@@ -1,7 +1,7 @@
 {
   "name": "paginator",
   "version": "1.0.0",
-  "description": "Laravel-style in-memory pagination for arrays",
+  "description": "Laravel-style in-memory pagination for arrays. Use in your return—data, meta, links. Not the same as the existing 'paginator' on npm.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
