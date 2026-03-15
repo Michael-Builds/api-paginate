@@ -4,7 +4,11 @@ import { AnimatedBackground } from "@/components/landing/AnimatedBackground";
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#0a0a0b]">
-      <AnimatedBackground />
+      {/* Background layer: full-bleed behind everything */}
+      <div className="absolute inset-0 z-0">
+        <AnimatedBackground />
+      </div>
+      {/* Content layers above background */}
       <header className="absolute left-0 right-0 top-0 z-10 flex items-center justify-between border-b border-zinc-800/50 bg-[#0a0a0b]/80 px-6 py-4 backdrop-blur-sm">
         <span className="font-semibold text-zinc-100">Paginator</span>
         <nav className="flex gap-6">
@@ -17,7 +21,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <div className="relative z-0 flex min-h-screen flex-col items-center justify-center px-6 py-16">
+      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 pt-28 pb-16">
         <div className="mx-auto max-w-2xl text-center">
           {/* Badge */}
           <p className="mb-6 text-sm font-medium tracking-wide text-emerald-400/90">
@@ -40,13 +44,13 @@ export default function Home() {
           <div className="mb-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href="/simulate"
-              className="w-full rounded-lg bg-emerald-500 px-8 py-4 text-center font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:w-auto"
+              className="w-full rounded-lg bg-emerald-500 px-6 py-2.5 text-center font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:w-auto"
             >
               Try it free
             </Link>
             <Link
               href="/docs"
-              className="w-full rounded-lg border border-zinc-600 px-8 py-4 text-center font-medium text-zinc-300 transition hover:border-zinc-500 hover:bg-zinc-800/50 sm:w-auto"
+              className="w-full rounded-lg border border-zinc-600 px-6 py-2.5 text-center font-medium text-zinc-300 transition hover:border-zinc-500 hover:bg-zinc-800/50 sm:w-auto"
             >
               Read the docs
             </Link>

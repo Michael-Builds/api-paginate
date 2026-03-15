@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { Loader } from '@/components/ui';
 import { CopyBtn } from './CopyBtn';
 import { StatusBadge } from './StatusBadge';
 
@@ -99,11 +100,17 @@ export function SimulateOutput({
       <div className="flex-1 overflow-hidden rounded border border-zinc-800">
         <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/50 px-3 py-2">
           <span className="text-xs text-zinc-500">response (data + meta + links)</span>
-          <CopyBtn text={fullResponse} />
+          {!loading && <CopyBtn text={fullResponse} />}
         </div>
-        <pre className="max-h-[420px] overflow-auto scrollbar-green p-4 text-xs leading-relaxed">
-          {fullResponse}
-        </pre>
+        {loading ? (
+          <div className="flex min-h-[200px] items-center justify-center">
+            <Loader size="md" label="Loading fixture…" />
+          </div>
+        ) : (
+          <pre className="max-h-[420px] overflow-auto scrollbar-green p-4 text-xs leading-relaxed">
+            {fullResponse}
+          </pre>
+        )}
       </div>
 
       <div className="rounded border border-zinc-800">

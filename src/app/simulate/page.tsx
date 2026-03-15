@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { paginate, configure } from 'api-paginate';
 import { Header } from '@/components/layout';
 import { SimulateConfig, SimulateOutput } from '@/components/simulate';
+import { Loader } from '@/components/ui';
 import { parseCSV, FIXTURE_ROUTES } from '@/lib';
 
 const SIMULATE_LINKS = [
@@ -117,8 +118,8 @@ function SimulateContent() {
 
   if (!mounted) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0d0d0d] font-mono text-zinc-500">
-        loading…
+      <div className="flex min-h-screen items-center justify-center bg-[#0d0d0d]">
+        <Loader size="lg" variant="block" label="Loading…" />
       </div>
     );
   }
@@ -172,8 +173,8 @@ export default function SimulatePage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#0d0d0d] font-mono text-zinc-500">
-          loading…
+        <div className="flex min-h-screen items-center justify-center bg-[#0d0d0d]">
+          <Loader size="lg" variant="block" label="Loading…" />
         </div>
       }
     >

@@ -8,7 +8,7 @@ const apiPaginatePath = path.join(webDir, "node_modules", "api-paginate");
 const nextConfig: NextConfig = {
   transpilePackages: ["api-paginate"],
   turbopack: {
-    // Absolute path so Turbopack resolves from project root (fixes Vercel)
+    root: webDir,
     resolveAlias: {
       "api-paginate": apiPaginatePath,
       tailwindcss: tailwindPath,

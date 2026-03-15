@@ -2,7 +2,7 @@
 
 export function AnimatedBackground() {
   return (
-    <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden" aria-hidden>
       {/* Gradient mesh base */}
       <svg
         className="absolute inset-0 h-full w-full"
