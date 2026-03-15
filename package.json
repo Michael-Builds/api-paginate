@@ -20,7 +20,7 @@
     "type": "git",
     "url": "git+https://github.com/Michael-Builds/api-paginate.git"
   },
-  "homepage": "https://github.com/Michael-Builds/api-paginate#readme",
+  "homepage": "https://api-paginate.vercel.app",
   "bugs": {
     "url": "https://github.com/Michael-Builds/api-paginate/issues"
   },
