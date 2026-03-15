@@ -1,0 +1,87 @@
+import Link from "next/link";
+import { AnimatedBackground } from "@/components/landing/AnimatedBackground";
+
+export default function Home() {
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-[#0a0a0b]">
+      <AnimatedBackground />
+      <header className="absolute left-0 right-0 top-0 z-10 flex items-center justify-between border-b border-zinc-800/50 bg-[#0a0a0b]/80 px-6 py-4 backdrop-blur-sm">
+        <span className="font-semibold text-zinc-100">Paginator</span>
+        <nav className="flex gap-6">
+          <Link href="/simulate" className="text-sm text-zinc-400 hover:text-emerald-400">
+            Simulate
+          </Link>
+          <Link href="/docs" className="text-sm text-zinc-400 hover:text-emerald-400">
+            Docs
+          </Link>
+        </nav>
+      </header>
+
+      <div className="relative z-0 flex min-h-screen flex-col items-center justify-center px-6 py-16">
+        <div className="mx-auto max-w-2xl text-center">
+          {/* Badge */}
+          <p className="mb-6 text-sm font-medium tracking-wide text-emerald-400/90">
+            In-memory array pagination
+          </p>
+
+          <h1 className="mb-6 text-5xl font-bold tracking-tight text-zinc-50 sm:text-6xl">
+            Turn arrays
+            <br />
+            <span className="text-emerald-400">
+              into pages
+            </span>
+          </h1>
+
+          <p className="mb-10 text-lg leading-relaxed text-zinc-400 sm:text-xl">
+            Use it in your return when sending data to users. Works with any array—Mongoose, Prisma, Sequelize, raw SQL, or plain JS.
+            No magic. No setup.
+          </p>
+
+          <div className="mb-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link
+              href="/simulate"
+              className="w-full rounded-lg bg-emerald-500 px-8 py-4 text-center font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:w-auto"
+            >
+              Try it free
+            </Link>
+            <Link
+              href="/docs"
+              className="w-full rounded-lg border border-zinc-600 px-8 py-4 text-center font-medium text-zinc-300 transition hover:border-zinc-500 hover:bg-zinc-800/50 sm:w-auto"
+            >
+              Read the docs
+            </Link>
+          </div>
+
+          <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 text-left">
+            <p className="mb-3 text-xs font-medium uppercase tracking-wider text-zinc-500">
+              Use in your return
+            </p>
+            <code className="block overflow-x-auto text-sm text-zinc-300">
+              <span className="text-zinc-500">{"// ESM: "}</span>
+              <span className="text-violet-400">import</span> {"{ paginateFromRequest }"} <span className="text-violet-400">from</span> <span className="text-amber-400">&quot;paginator&quot;</span>;
+              {"\n"}
+              <span className="text-zinc-500">{"// CommonJS: const { paginateFromRequest } = require('paginator');"}</span>
+              {"\n"}
+              <span className="text-violet-400">const</span> users ={" "}
+              <span className="text-violet-400">await</span>{" "}
+              <span className="text-cyan-400">User.find</span>
+              <span className="text-zinc-500">().lean();</span>
+              {"\n"}
+              <span className="text-cyan-400">return</span>{" "}
+              <span className="text-cyan-400">res.json</span>
+              <span className="text-zinc-500">(</span>
+              <span className="text-amber-400">paginateFromRequest</span>
+              <span className="text-zinc-500">(req, users, {"{ per_page: 15 }"}));</span>
+            </code>
+          </div>
+
+          <p className="mt-8 text-sm text-zinc-500">
+            <code className="rounded bg-zinc-800/80 px-2 py-1 text-zinc-400">
+              npm install paginator
+            </code>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

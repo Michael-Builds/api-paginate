@@ -1,0 +1,120 @@
+'use client';
+
+import Link from 'next/link';
+import { CopyBtn } from './CopyBtn';
+import { StatusBadge } from './StatusBadge';
+
+type SimulateResult = {
+  data: unknown[];
+  meta: {
+    current_page: number;
+    total_pages: number;
+    total: number;
+    from: number | null;
+    to: number | null;
+    has_prev: boolean;
+    has_next: boolean;
+  };
+  links: { first: string | null; prev: string | null; next: string | null; last: string | null };
+};
+
+type Status = 'loading' | 'ready' | 'empty' | 'error' | 'warning';
+
+type SimulateOutputProps = {
+  result: SimulateResult;
+  currentPage: number;
+  buildPageUrl: (page: number) => string;
+  fullBase: string | undefined;
+  loading?: boolean;
+  error?: string;
+};
+
+function getStatus(props: SimulateOutputProps): { status: Status; message?: string } {
+  const { result, loading, error } = props;
+  if (loading) return { status: 'loading' };
+  if (error) return { status: 'error', message: error };
+  if (result.meta.total === 0) return { status: 'empty', message: 'No items' };
+  if (result.data.length === 0 && result.meta.total_pages > 0)
+    return { status: 'warning', message: 'Page out of range' };
+  return { status: 'ready' };
+}
+
+export function SimulateOutput({
+  result,
+  currentPage,
+  buildPageUrl,
+  fullBase,
+  loading = false,
+  error,
+}: SimulateOutputProps) {
+  const fullResponse = JSON.stringify(result, null, 2);
+  const { status, message } = getStatus({ result, currentPage, buildPageUrl, fullBase, loading, error });
+
+  return (
+    <main className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border border-zinc-800 bg-zinc-950/50 px-4 py-2">
+        <div className="flex items-center gap-4">
+          <StatusBadge status={status} message={message} />
+          <Link
+            href={buildPageUrl(1)}
+            className={
+              !result.meta.has_prev ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'hover:text-zinc-100'
+            }
+          >
+            first
+          </Link>
+          <Link
+            href={buildPageUrl(currentPage - 1)}
+            className={
+              !result.meta.has_prev ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'hover:text-zinc-100'
+            }
+          >
+            prev
+          </Link>
+          <span className="text-zinc-500">
+            {result.meta.current_page} / {result.meta.total_pages}
+          </span>
+          <Link
+            href={buildPageUrl(currentPage + 1)}
+            className={
+              !result.meta.has_next ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'hover:text-zinc-100'
+            }
+          >
+            next
+          </Link>
+          <Link
+            href={buildPageUrl(result.meta.total_pages)}
+            className={
+              !result.meta.has_next ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'hover:text-zinc-100'
+            }
+          >
+            last
+          </Link>
+        </div>
+        <span className="text-zinc-500">
+          {result.meta.from ?? 0}–{result.meta.to ?? 0} of {result.meta.total}
+        </span>
+      </div>
+
+      <div className="flex-1 overflow-hidden rounded border border-zinc-800">
+        <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/50 px-3 py-2">
+          <span className="text-xs text-zinc-500">response (data + meta + links)</span>
+          <CopyBtn text={fullResponse} />
+        </div>
+        <pre className="max-h-[420px] overflow-auto scrollbar-green p-4 text-xs leading-relaxed">
+          {fullResponse}
+        </pre>
+      </div>
+
+      <div className="rounded border border-zinc-800">
+        <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/50 px-3 py-2">
+          <span className="text-xs text-zinc-500">links (first · prev · next · last)</span>
+          <CopyBtn text={JSON.stringify(result.links, null, 2)} />
+        </div>
+        <pre className="max-h-32 overflow-auto scrollbar-green p-4 text-xs text-zinc-400">
+          {JSON.stringify(result.links, null, 2)}
+        </pre>
+      </div>
+    </main>
+  );
+}
