@@ -24,46 +24,52 @@ The package supports both **CommonJS** (`require`) and **ESM** (`import`). Use `
 
 ## Usage
 
-### 1. Configure once at startup
+### 1. Configure once in your entry point
+
+Call `configure` **once** in your app entry file (`app.ts`, `server.ts`, `index.js`, or `main.js`)—not in every route file.
 
 ```javascript
-// CommonJS
-const { configure } = require('api-paginate');
-
-// ESM / TypeScript
+// app.ts or server.ts or index.js (your entry point)
+// CommonJS: const { configure } = require('api-paginate');
 import { configure } from 'api-paginate';
 
 configure({ baseUrl: process.env.API_BASE_URL || 'https://myserver.com' });
 ```
 
-### 2. Use in your return—only route, never baseUrl
+### 2. Use in route handlers—only route and per_page
+
+In your route files, **don’t call configure**. Just import and use `paginate` or `paginateFromRequest` with `route` and `per_page`. The package uses the `baseUrl` you set at startup.
 
 ```javascript
-// CommonJS
-const { paginate, paginateFromRequest } = require('api-paginate');
-
-// ESM / TypeScript
+// routes/users.js or similar — no configure here
+// CommonJS: const { paginate, paginateFromRequest } = require('api-paginate');
 import { paginate, paginateFromRequest } from 'api-paginate';
 
-// paginate:
+// paginate (when you have the page number):
 return res.json(paginate(docs, { route: '/users', current_page: 1, per_page: 20 }));
 
-// paginateFromRequest (page from req.query):
+// paginateFromRequest (reads page from req.query):
 return res.json(paginateFromRequest(req, users, { route: '/users', per_page: 15 }));
 ```
 
-### Express example
+### Express example (two places)
 
-Both CommonJS and ESM are supported:
+**Entry point** (e.g. `app.ts` or `server.ts`):
 
 ```javascript
-// CommonJS
-const { paginateFromRequest, configure } = require('api-paginate');
-
-// ESM / TypeScript
-import { paginateFromRequest, configure } from 'api-paginate';
+import express from 'express';
+import { configure } from 'api-paginate';
 
 configure({ baseUrl: process.env.API_BASE_URL });
+
+const app = express();
+// ... middleware, then mount routes
+```
+
+**Route handler** (e.g. `routes/users.ts`)—no `configure`, only `paginateFromRequest`:
+
+```javascript
+import { paginateFromRequest } from 'api-paginate';
 
 app.get('/users', async (req, res) => {
   try {
@@ -75,8 +81,7 @@ app.get('/users', async (req, res) => {
 });
 ```
 
-
-Base URL is read from config—never pass it in return statements. In the browser, `route` uses `window.location.origin` if you skip `configure`.
+Base URL is read from the config you set at startup—don’t pass it in route handlers. In the browser, `route` uses `window.location.origin` if you never call `configure`.
 
 ### When to use `paginate` vs `paginateFromRequest`
 
