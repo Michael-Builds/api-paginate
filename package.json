@@ -1,6 +1,6 @@
 {
   "name": "api-paginate",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "Paginate arrays for Node and browsers. Returns JSON with data, meta, and links—ready for API responses.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
