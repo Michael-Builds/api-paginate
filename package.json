@@ -1,7 +1,7 @@
 {
-  "name": "paginator",
+  "name": "laravel-paginate",
   "version": "1.0.0",
-  "description": "Laravel-style in-memory pagination for arrays. Use in your return—data, meta, links. Not the same as the existing 'paginator' on npm.",
+  "description": "Laravel-style paginator for Node. In-memory array pagination—data, meta, links.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -13,7 +13,7 @@
     }
   },
   "files": ["dist", "README.md"],
-  "keywords": ["pagination", "array", "laravel", "node"],
+  "keywords": ["pagination", "array", "laravel", "node", "api", "express", "res.json"],
   "license": "MIT",
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts",

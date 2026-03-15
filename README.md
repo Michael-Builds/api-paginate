@@ -1,14 +1,14 @@
 # Paginator
 
-Laravel-style in-memory pagination for arrays. Use it in your return when sending data to users—in controllers, API routes, and try/catch blocks. Works with any array, regardless of ORM or database.
+A **Laravel-style paginator for Node** (and browsers). In-memory pagination for arrays. Use it in your return when sending data to users—in controllers, API routes, and try/catch blocks. Works with any array, regardless of ORM or database.
 
-**Why this package?** The existing [paginator](https://www.npmjs.com/package/paginator) on npm is a generic algorithm module. This one is built for **Laravel-style output** (`data`, `meta`, `links`) and **use in API returns**—configure once, pass only `route`, get ready-to-send JSON.
+**Published as `laravel-paginate`** on npm Output matches Laravel's pagination shape (`data`, `meta`, `links`). Configure once, pass only `route`, get ready-to-send JSON.
 
 ### Features
 
 - **Framework-agnostic** — Use with Express, Next.js, Fastify, or plain Node
 - **ORM-agnostic** — Works with Mongoose, Prisma, Sequelize, raw SQL, or plain arrays
-- **Laravel-style output** — `data`, `meta`, and `links` shaped like Laravel's paginator
+- **Laravel-style output** — `data`, `meta`, and `links` shaped like Laravel’s pagination API
 - **Configure once** — Set `baseUrl` at startup; use only `route` in return statements
 - **Client & server** — Works in Node and browsers (auto-detects `window.location.origin`)
 - **TypeScript** — Types included
@@ -17,10 +17,10 @@ Laravel-style in-memory pagination for arrays. Use it in your return when sendin
 ## Installation
 
 ```bash
-npm install paginator
+npm install laravel-paginate
 ```
 
-The package supports both **CommonJS** (`require`) and **ESM** (`import`). Use `require('paginator')` in Node CommonJS and `import { ... } from 'paginator'` in ESM or TypeScript.
+The package supports both **CommonJS** (`require`) and **ESM** (`import`). Use `require('laravel-paginate')` in Node CommonJS and `import { ... } from 'laravel-paginate'` in ESM or TypeScript.
 
 ## Usage
 
@@ -28,10 +28,10 @@ The package supports both **CommonJS** (`require`) and **ESM** (`import`). Use `
 
 ```javascript
 // CommonJS
-const { configure } = require('paginator');
+const { configure } = require('laravel-paginate');
 
 // ESM / TypeScript
-import { configure } from 'paginator';
+import { configure } from 'laravel-paginate';
 
 configure({ baseUrl: process.env.API_BASE_URL || 'https://myserver.com' });
 ```
@@ -40,10 +40,10 @@ configure({ baseUrl: process.env.API_BASE_URL || 'https://myserver.com' });
 
 ```javascript
 // CommonJS
-const { paginate, paginateFromRequest } = require('paginator');
+const { paginate, paginateFromRequest } = require('laravel-paginate');
 
 // ESM / TypeScript
-import { paginate, paginateFromRequest } from 'paginator';
+import { paginate, paginateFromRequest } from 'laravel-paginate';
 
 // paginate:
 return res.json(paginate(docs, { route: '/users', current_page: 1, per_page: 20 }));
@@ -58,10 +58,10 @@ Both CommonJS and ESM are supported:
 
 ```javascript
 // CommonJS
-const { paginateFromRequest, configure } = require('paginator');
+const { paginateFromRequest, configure } = require('laravel-paginate');
 
 // ESM / TypeScript
-import { paginateFromRequest, configure } from 'paginator';
+import { paginateFromRequest, configure } from 'laravel-paginate';
 
 configure({ baseUrl: process.env.API_BASE_URL });
 
@@ -89,7 +89,7 @@ Base URL is read from config—never pass it in return statements. In the browse
 
 ```javascript
 // app/api/users/route.js
-import { paginate } from 'paginator';
+import { paginate } from 'laravel-paginate';
 
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
@@ -108,9 +108,9 @@ export async function GET(request) {
 Paginator throws `PaginatorError` when validation fails (invalid data, unsafe `pageParam`, etc.):
 
 ```javascript
-// CommonJS: const { paginate, PaginatorError } = require('paginator');
+// CommonJS: const { paginate, PaginatorError } = require('laravel-paginate');
 // ESM / TypeScript:
-import { paginate, PaginatorError } from 'paginator';
+import { paginate, PaginatorError } from 'laravel-paginate';
 
 try {
   return res.json(paginate(docs, { route: '/users', per_page: 20 }));
@@ -182,7 +182,7 @@ npm run build    # build dist (cjs + esm + types)
 npm test         # run tests
 ```
 
-The docs and interactive simulator live in a separate repo (see the **paginator-web** repository).
+The docs and interactive simulator live in a separate repo (see the **laravel-paginate-web** repository).
 
 ---
 
