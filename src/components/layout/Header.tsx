@@ -7,12 +7,18 @@ type HeaderProps = {
   activeHref?: string;
   subtitle?: string;
   className?: string;
+  /** Glassmorphism style (for use over animated backgrounds) */
+  glass?: boolean;
 };
 
-export function Header({ links, activeHref, subtitle, className = '' }: HeaderProps) {
+const glassClasses =
+  'border-b border-white/10 bg-white/5 shadow-lg shadow-black/5 backdrop-blur-xl px-4 py-4';
+const defaultClasses = 'border-b border-zinc-800 bg-zinc-950/80 px-4 py-6';
+
+export function Header({ links, activeHref, subtitle, className = '', glass = false }: HeaderProps) {
   return (
     <header
-      className={`border-b border-zinc-800 bg-zinc-950/80 px-4 py-6 ${className}`}
+      className={`${glass ? glassClasses : defaultClasses} ${className}`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between">
         <div className="flex items-center gap-6">

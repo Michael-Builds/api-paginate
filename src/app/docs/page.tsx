@@ -1,10 +1,11 @@
 import { Header } from '@/components/layout';
+import { AnimatedBackgroundPages } from '@/components/landing/AnimatedBackgroundPages';
 import Link from 'next/link';
 
 const DOCS_LINKS = [
   { href: '/', label: 'Paginator' },
   { href: '/simulate', label: 'Simulate' },
-  { href: '/', label: 'Home' },
+  { href: '/docs', label: 'Docs' },
 ];
 
 const navItems = [
@@ -18,16 +19,16 @@ const navItems = [
 
 export default function DocsPage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0b] font-mono text-sm">
-      {/* Subtle ambient background */}
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(16,185,129,0.08),transparent)]" />
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_60%_40%_at_80%_100%,rgba(139,92,246,0.04),transparent)]" />
+    <div className="relative min-h-screen overflow-hidden bg-[#0a0a0b] font-mono text-sm">
+      <div className="fixed inset-0 z-0">
+        <AnimatedBackgroundPages />
+      </div>
 
-      <nav className="sticky top-0 z-10 border-b border-zinc-800/80 bg-[#0a0a0b]/90 backdrop-blur-md">
-        <Header links={DOCS_LINKS} />
+      <nav className="sticky top-0 z-20">
+        <Header links={DOCS_LINKS} activeHref="/docs" glass />
       </nav>
 
-      <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+      <main className="relative z-10 mx-auto max-w-4xl px-4 py-12 sm:px-6">
         {/* Hero */}
         <div className="mb-12 rounded-2xl border border-zinc-800/60 bg-linear-to-br from-zinc-900/80 to-zinc-950/80 p-8 shadow-xl">
           <h1 className="mb-2 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">

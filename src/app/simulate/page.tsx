@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { paginate, configure } from 'api-paginate';
 import { Header } from '@/components/layout';
+import { AnimatedBackgroundPages } from '@/components/landing/AnimatedBackgroundPages';
 import { SimulateConfig, SimulateOutput } from '@/components/simulate';
 import { Loader } from '@/components/ui';
 import { parseCSV, FIXTURE_ROUTES } from '@/lib';
@@ -125,13 +126,19 @@ function SimulateContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0d0d0d] font-mono text-sm text-zinc-300">
-      <Header
-        links={SIMULATE_LINKS}
-        activeHref="/simulate"
-        subtitle="use in your return · data, meta, links"
-      />
-      <div className="mx-auto w-[90%] max-w-full px-4 py-6">
+    <div className="relative min-h-screen overflow-hidden bg-[#0d0d0d] font-mono text-sm text-zinc-300">
+      <div className="absolute inset-0 z-0">
+        <AnimatedBackgroundPages />
+      </div>
+      <header className="sticky top-0 z-20">
+        <Header
+          links={SIMULATE_LINKS}
+          activeHref="/simulate"
+          subtitle="use in your return · data, meta, links"
+          glass
+        />
+      </header>
+      <div className="relative z-10 mx-auto w-[90%] max-w-full px-4 py-6">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[500px_1fr]">
           <SimulateConfig
             source={source}
