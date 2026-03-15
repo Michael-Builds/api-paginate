@@ -44,7 +44,7 @@ export default function DocsPage() {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg border border-zinc-700/80 bg-zinc-900/50 px-4 py-2 text-xs font-medium text-zinc-400 transition-all hover:border-emerald-500/50 hover:bg-emerald-950/20 hover:text-emerald-400"
+              className="cursor-pointer rounded-lg border border-zinc-700/80 bg-zinc-900/50 px-4 py-2 text-xs font-medium text-zinc-400 transition-all hover:border-emerald-500/50 hover:bg-emerald-950/20 hover:text-emerald-400"
             >
               {item.label}
             </a>
@@ -465,7 +465,7 @@ export default function DocsPage() {
             </p>
             <Link
               href="/simulate"
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 font-medium text-zinc-950 transition hover:bg-emerald-500"
+              className="cursor-pointer inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 font-medium text-zinc-950 transition hover:bg-emerald-500"
             >
               Open Simulator
             </Link>

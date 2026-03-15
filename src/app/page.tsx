@@ -9,26 +9,26 @@ export default function Home() {
         <AnimatedBackground />
       </div>
       {/* Content layers above background */}
-      <header className="absolute left-0 right-0 top-0 z-10 flex items-center justify-between border-b border-zinc-700/40 px-6 py-4 backdrop-blur-md bg-[#0a0a0b]/30">
+      <header className="absolute left-0 right-0 top-0 z-20 flex items-center justify-between border-b border-zinc-700/40 px-6 py-4 backdrop-blur-md bg-[#0a0a0b]/30">
         <span className="font-semibold text-zinc-100">Paginator</span>
         <nav className="flex gap-6">
-          <Link href="/simulate" className="text-sm text-zinc-400 hover:text-emerald-400">
+          <Link href="/simulate" className="cursor-pointer text-sm text-zinc-400 hover:text-emerald-400 md:cursor-pointer">
             Simulate
           </Link>
-          <Link href="/docs" className="text-sm text-zinc-400 hover:text-emerald-400">
+          <Link href="/docs" className="cursor-pointer text-sm text-zinc-400 hover:text-emerald-400">
             Docs
           </Link>
         </nav>
       </header>
 
-      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 pt-28 pb-16">
+      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 pt-24 pb-8">
         <div className="mx-auto max-w-2xl text-center">
           {/* Badge */}
-          <p className="mb-6 text-sm font-medium tracking-wide text-emerald-400/90">
+          <p className="mb-3 text-sm font-medium tracking-wide text-emerald-400/90">
             Paginate arrays, get JSON
           </p>
 
-          <h1 className="mb-6 text-5xl font-bold tracking-tight text-zinc-50 sm:text-6xl">
+          <h1 className="mb-3 text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl">
             Turn arrays
             <br />
             <span className="text-emerald-400">
@@ -36,28 +36,28 @@ export default function Home() {
             </span>
           </h1>
 
-          <p className="mb-10 text-lg leading-relaxed text-zinc-400 sm:text-xl">
+          <p className="mb-5 text-base leading-relaxed text-zinc-400 sm:text-lg">
             Use it in your return when sending data to users. Works with any array—Mongoose, Prisma, Sequelize, raw SQL, or plain JS.
             No magic. No setup.
           </p>
 
-          <div className="mb-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mb-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/simulate"
-              className="w-full rounded-lg bg-emerald-500 px-6 py-2.5 text-center font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:w-auto"
+              className="w-full cursor-pointer rounded-lg bg-emerald-500 px-6 py-2.5 text-center font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:w-auto"
             >
               Try it free
             </Link>
             <Link
               href="/docs"
-              className="w-full rounded-lg border border-zinc-600 px-6 py-2.5 text-center font-medium text-zinc-300 transition hover:border-zinc-500 hover:bg-zinc-800/50 sm:w-auto"
+              className="w-full cursor-pointer rounded-lg border border-emerald-500/50 px-6 py-2.5 text-center font-medium text-zinc-300 transition hover:border-emerald-400/70 hover:bg-emerald-950/30 sm:w-auto"
             >
               Read the docs
             </Link>
           </div>
 
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 text-left">
-            <p className="mb-3 text-xs font-medium uppercase tracking-wider text-zinc-500">
+          <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 text-left">
+            <p className="mb-2 text-xs font-medium uppercase tracking-wider text-zinc-500">
               Use in your return
             </p>
             <code className="block overflow-x-auto text-sm text-zinc-300">
@@ -79,7 +79,7 @@ export default function Home() {
             </code>
           </div>
 
-          <p className="mt-8 text-sm text-zinc-500">
+          <p className="mt-4 text-sm text-zinc-500">
             <code className="rounded bg-zinc-800/80 px-2 py-1 text-zinc-400">
               npm install api-paginate
             </code>

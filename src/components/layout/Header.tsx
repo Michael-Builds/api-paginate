@@ -25,10 +25,10 @@ export function Header({ links, activeHref, subtitle, className = '' }: HeaderPr
                 href={href}
                 className={
                   isActive
-                    ? 'text-emerald-600 hover:text-emerald-500'
+                    ? 'cursor-pointer text-emerald-600 hover:text-emerald-500'
                     : isBrand
-                      ? 'font-semibold text-zinc-100'
-                      : 'text-zinc-500 hover:text-zinc-400'
+                      ? 'cursor-pointer font-semibold text-zinc-100'
+                      : 'cursor-pointer text-zinc-500 hover:text-zinc-400'
                 }
               >
                 {label}

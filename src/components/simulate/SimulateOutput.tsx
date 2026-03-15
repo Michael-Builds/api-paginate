@@ -59,7 +59,7 @@ export function SimulateOutput({
           <Link
             href={buildPageUrl(1)}
             className={
-              !result.meta.has_prev ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'hover:text-zinc-100'
+              !result.meta.has_prev ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'cursor-pointer hover:text-zinc-100'
             }
           >
             first
@@ -67,7 +67,7 @@ export function SimulateOutput({
           <Link
             href={buildPageUrl(currentPage - 1)}
             className={
-              !result.meta.has_prev ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'hover:text-zinc-100'
+              !result.meta.has_prev ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'cursor-pointer hover:text-zinc-100'
             }
           >
             prev
@@ -78,7 +78,7 @@ export function SimulateOutput({
           <Link
             href={buildPageUrl(currentPage + 1)}
             className={
-              !result.meta.has_next ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'hover:text-zinc-100'
+              !result.meta.has_next ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'cursor-pointer hover:text-zinc-100'
             }
           >
             next
@@ -86,7 +86,7 @@ export function SimulateOutput({
           <Link
             href={buildPageUrl(result.meta.total_pages)}
             className={
-              !result.meta.has_next ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'hover:text-zinc-100'
+              !result.meta.has_next ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'cursor-pointer hover:text-zinc-100'
             }
           >
             last
