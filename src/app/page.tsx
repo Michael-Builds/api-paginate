@@ -9,7 +9,7 @@ export default function Home() {
         <AnimatedBackground />
       </div>
       {/* Content layers above background */}
-      <header className="absolute left-0 right-0 top-0 z-10 flex items-center justify-between border-b border-zinc-800/50 bg-[#0a0a0b]/80 px-6 py-4 backdrop-blur-sm">
+      <header className="absolute left-0 right-0 top-0 z-10 flex items-center justify-between border-b border-zinc-700/40 px-6 py-4 backdrop-blur-md bg-[#0a0a0b]/30">
         <span className="font-semibold text-zinc-100">Paginator</span>
         <nav className="flex gap-6">
           <Link href="/simulate" className="text-sm text-zinc-400 hover:text-emerald-400">
