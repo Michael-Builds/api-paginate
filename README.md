@@ -13,6 +13,19 @@ Landing page, documentation, and interactive simulator for **Paginator** (the [n
 - Node 18+
 - The **paginator** package (local link or published): this app depends on it for the simulator
 
+## Pushing to GitHub
+
+This repo should contain **only the web app**, not the main Paginator package. Always run git commands from inside the **web** directory:
+
+```bash
+cd web
+git add .
+git commit -m "Your message"
+git push origin main
+```
+
+If you run `git push` from the parent (paginator) directory, you’ll push the main package repo instead. Keep the two repos separate: main package = push from repo root; web app = push from `web/`.
+
 ## Getting started
 
 From the **web** directory:
