@@ -9,26 +9,26 @@ export default function Home() {
         <AnimatedBackground />
       </div>
       {/* Content layers above background */}
-      <header className="absolute left-0 right-0 top-0 z-20 flex items-center justify-between border-b border-white/10 bg-white/5 px-6 py-4 shadow-lg shadow-black/5 backdrop-blur-xl">
-        <span className="font-semibold text-zinc-100">Paginator</span>
-        <nav className="flex gap-6">
-          <Link href="/simulate" className="cursor-pointer text-sm text-zinc-400 hover:text-emerald-400 md:cursor-pointer">
+      <header className="absolute left-0 right-0 top-0 z-20 flex items-center justify-between border-b border-white/10 bg-white/5 px-4 py-3 shadow-lg shadow-black/5 backdrop-blur-xl sm:px-6 sm:py-4">
+        <span className="font-semibold text-zinc-100 text-sm sm:text-base">Paginator</span>
+        <nav className="flex gap-3 sm:gap-6">
+          <Link href="/simulate" className="min-h-[44px] min-w-[44px] cursor-pointer flex items-center justify-center rounded-md text-sm text-zinc-400 hover:text-emerald-400 active:bg-white/5 sm:min-h-0 sm:min-w-0 sm:justify-start">
             Simulate
           </Link>
-          <Link href="/docs" className="cursor-pointer text-sm text-zinc-400 hover:text-emerald-400">
+          <Link href="/docs" className="min-h-[44px] min-w-[44px] cursor-pointer flex items-center justify-center rounded-md text-sm text-zinc-400 hover:text-emerald-400 active:bg-white/5 sm:min-h-0 sm:min-w-0 sm:justify-start">
             Docs
           </Link>
         </nav>
       </header>
 
-      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 pt-24 pb-8">
-        <div className="mx-auto max-w-2xl text-center">
+      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 pt-20 pb-6 sm:px-6 sm:pt-24 sm:pb-8">
+        <div className="mx-auto w-full max-w-2xl text-center">
           {/* Badge */}
           <p className="mb-3 text-sm font-medium tracking-wide text-emerald-400/90">
             Paginate arrays, get JSON
           </p>
 
-          <h1 className="mb-3 text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl">
+          <h1 className="mb-3 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl md:text-5xl">
             Turn arrays
             <br />
             <span className="text-emerald-400">
@@ -44,23 +44,23 @@ export default function Home() {
           <div className="mb-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/simulate"
-              className="w-full cursor-pointer rounded-lg bg-emerald-500 px-6 py-2.5 text-center font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:w-auto"
+              className="w-full min-h-[44px] cursor-pointer rounded-lg bg-emerald-500 px-6 py-3 text-center font-semibold text-zinc-950 transition hover:bg-emerald-400 active:bg-emerald-600 sm:min-h-0 sm:w-auto sm:py-2.5"
             >
               Try it free
             </Link>
             <Link
               href="/docs"
-              className="w-full cursor-pointer rounded-lg border border-emerald-500/50 px-6 py-2.5 text-center font-medium text-zinc-300 transition hover:border-emerald-400/70 hover:bg-emerald-950/30 sm:w-auto"
+              className="w-full min-h-[44px] cursor-pointer rounded-lg border border-emerald-500/50 px-6 py-3 text-center font-medium text-zinc-300 transition hover:border-emerald-400/70 hover:bg-emerald-950/30 active:bg-emerald-950/50 sm:min-h-0 sm:w-auto sm:py-2.5"
             >
               Read the docs
             </Link>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/80 text-left shadow-lg">
-            <div className="border-b border-zinc-800 bg-zinc-900/50 px-4 py-2 text-xs text-zinc-500">
+          <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/80 text-left shadow-lg -mx-1 sm:mx-0">
+            <div className="border-b border-zinc-800 bg-zinc-900/50 px-3 py-2 text-xs text-zinc-500 sm:px-4">
               Use in your return
             </div>
-            <pre className="overflow-x-auto whitespace-pre p-4 text-left text-sm leading-relaxed">
+            <pre className="overflow-x-auto whitespace-pre p-3 text-left text-xs leading-relaxed sm:p-4 sm:text-sm">
               <code className="text-zinc-300">
                 <span className="text-zinc-600">{"    // ESM / TypeScript\n"}</span>
                 <span className="text-zinc-600">{"    "}</span>
@@ -94,8 +94,8 @@ export default function Home() {
             </pre>
           </div>
 
-          <p className="mt-4 text-sm text-zinc-500">
-            <code className="rounded bg-zinc-800/80 px-2 py-1 text-zinc-400">
+          <p className="mt-4 text-xs text-zinc-500 sm:text-sm">
+            <code className="block overflow-x-auto rounded bg-zinc-800/80 px-2 py-2 text-zinc-400 sm:inline-block sm:py-1">
               npm install api-paginate
             </code>
           </p>

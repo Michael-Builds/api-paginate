@@ -51,74 +51,61 @@ export function SimulateOutput({
   const fullResponse = JSON.stringify(result, null, 2);
   const { status, message } = getStatus({ result, currentPage, buildPageUrl, fullBase, loading, error });
 
+  const linkClass = (disabled: boolean) =>
+    disabled
+      ? 'pointer-events-none cursor-not-allowed text-zinc-600'
+      : 'cursor-pointer hover:text-zinc-100 active:text-zinc-200 min-h-[44px] min-w-[44px] flex items-center justify-center rounded sm:min-h-0 sm:min-w-0';
+
   return (
     <main className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-zinc-800 bg-zinc-950/50 px-4 py-2">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-zinc-800 bg-zinc-950/50 px-3 py-3 sm:px-4 sm:py-2">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
           <StatusBadge status={status} message={message} />
-          <Link
-            href={buildPageUrl(1)}
-            className={
-              !result.meta.has_prev ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'cursor-pointer hover:text-zinc-100'
-            }
-          >
-            first
-          </Link>
-          <Link
-            href={buildPageUrl(currentPage - 1)}
-            className={
-              !result.meta.has_prev ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'cursor-pointer hover:text-zinc-100'
-            }
-          >
-            prev
-          </Link>
-          <span className="text-zinc-500">
-            {result.meta.current_page} / {result.meta.total_pages}
-          </span>
-          <Link
-            href={buildPageUrl(currentPage + 1)}
-            className={
-              !result.meta.has_next ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'cursor-pointer hover:text-zinc-100'
-            }
-          >
-            next
-          </Link>
-          <Link
-            href={buildPageUrl(result.meta.total_pages)}
-            className={
-              !result.meta.has_next ? 'pointer-events-none cursor-not-allowed text-zinc-600' : 'cursor-pointer hover:text-zinc-100'
-            }
-          >
-            last
-          </Link>
+          <div className="flex items-center gap-0.5 sm:gap-2">
+            <Link href={buildPageUrl(1)} className={linkClass(!result.meta.has_prev)}>
+              first
+            </Link>
+            <Link href={buildPageUrl(currentPage - 1)} className={linkClass(!result.meta.has_prev)}>
+              prev
+            </Link>
+            <span className="min-w-[44px] px-1 text-center text-zinc-500 sm:min-w-0 sm:px-2">
+              {result.meta.current_page} / {result.meta.total_pages}
+            </span>
+            <Link href={buildPageUrl(currentPage + 1)} className={linkClass(!result.meta.has_next)}>
+              next
+            </Link>
+            <Link href={buildPageUrl(result.meta.total_pages)} className={linkClass(!result.meta.has_next)}>
+              last
+            </Link>
+          </div>
         </div>
-        <span className="text-zinc-500">
+        <span className="text-xs text-zinc-500 sm:text-sm">
           {result.meta.from ?? 0}–{result.meta.to ?? 0} of {result.meta.total}
         </span>
       </div>
 
-      <div className="flex-1 overflow-hidden rounded border border-zinc-800">
-        <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/50 px-3 py-2">
-          <span className="text-xs text-zinc-500">response (data + meta + links)</span>
+      <div className="flex-1 min-h-0 overflow-hidden rounded border border-zinc-800">
+        <div className="flex items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-900/50 px-3 py-2">
+          <span className="truncate text-[10px] text-zinc-500 sm:text-xs">response (data + meta + links)</span>
           {!loading && <CopyBtn text={fullResponse} />}
         </div>
         {loading ? (
-          <div className="flex min-h-[200px] items-center justify-center">
+          <div className="flex min-h-[180px] items-center justify-center sm:min-h-[200px]">
             <Loader size="md" label="Loading fixture…" />
           </div>
         ) : (
-          <pre className="max-h-[420px] overflow-auto scrollbar-green p-4 text-xs leading-relaxed">
+          <pre className="max-h-[min(50vh,420px)] overflow-auto scrollbar-green p-3 text-[11px] leading-relaxed sm:max-h-[420px] sm:p-4 sm:text-xs">
             {fullResponse}
           </pre>
         )}
       </div>
 
       <div className="rounded border border-zinc-800">
-        <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/50 px-3 py-2">
-          <span className="text-xs text-zinc-500">links (first · prev · next · last)</span>
+        <div className="flex items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-900/50 px-3 py-2">
+          <span className="truncate text-[10px] text-zinc-500 sm:text-xs">links (first · prev · next · last)</span>
           <CopyBtn text={JSON.stringify(result.links, null, 2)} />
         </div>
-        <pre className="max-h-32 overflow-auto scrollbar-green p-4 text-xs text-zinc-400">
+        <pre className="max-h-28 overflow-auto scrollbar-green p-3 text-[11px] text-zinc-400 sm:max-h-32 sm:p-4 sm:text-xs">
           {JSON.stringify(result.links, null, 2)}
         </pre>
       </div>

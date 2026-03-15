@@ -17,7 +17,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       )}
       <input
         ref={ref}
-        className={`w-full border border-zinc-700 bg-zinc-900/80 px-3 py-2.5 text-zinc-200 placeholder-zinc-500 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600/30 ${className}`}
+        className={`w-full min-h-[44px] border border-zinc-700 bg-zinc-900/80 px-3 py-2.5 text-zinc-200 placeholder-zinc-500 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600/30 sm:min-h-0 ${className}`}
         {...props}
       />
       {hint && <p className="mt-1.5 text-[11px] text-zinc-600">{hint}</p>}

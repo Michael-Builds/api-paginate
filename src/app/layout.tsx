@@ -13,8 +13,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Paginator Simulator",
-  description: "Simulate pagination with CSV or ORM fixtures",
+  title: "api-paginate — Paginate arrays, get JSON",
+  description: "Paginate arrays in Node and browsers. Returns data, meta, and links. Use it in your return.",
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({

@@ -51,14 +51,14 @@ export function SimulateConfig({
   useEffect(() => setInputStr(String(per_page)), [per_page]);
 
   return (
-    <aside className="space-y-4 rounded border border-zinc-800 bg-zinc-950/50 p-4">
+    <aside className="space-y-4 rounded border border-zinc-800 bg-zinc-950/50 p-3 sm:p-4">
       <div className="border-b border-zinc-800 pb-2">
         <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
           config
         </span>
       </div>
 
-      <div className="flex gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <div className="min-w-0 flex-1">
           <Dropdown
             label="source"
@@ -126,7 +126,7 @@ export function SimulateConfig({
           <button
             type="button"
             onClick={onLoadCSV}
-            className="mt-2 border border-zinc-600 px-3 py-1.5 text-xs hover:bg-zinc-800"
+            className="mt-2 min-h-[44px] border border-zinc-600 px-4 py-2.5 text-xs hover:bg-zinc-800 active:bg-zinc-700 sm:min-h-0 sm:py-1.5"
           >
             parse
           </button>
@@ -190,7 +190,7 @@ export function SimulateConfig({
             type="button"
             aria-label="Increase"
             onClick={() => setPer_page(Math.min(100, per_page + 1))}
-            className="flex h-10 w-12 shrink-0 items-center justify-center border-l border-zinc-700 text-xs text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-200 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-zinc-400"
+            className="flex h-11 min-w-[44px] shrink-0 items-center justify-center border-l border-zinc-700 text-xs text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-200 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-zinc-400 sm:h-10 sm:w-12 sm:min-w-0"
             disabled={per_page >= 100}
           >
             +
@@ -209,7 +209,7 @@ export function SimulateConfig({
       {source === 'fixture' ? (
         <Link
           href={buildPageUrl(1)}
-          className="block w-full border border-emerald-700 bg-emerald-950/50 py-2.5 text-center text-emerald-400 hover:border-emerald-600 hover:bg-emerald-950/70"
+          className="block w-full min-h-[44px] border border-emerald-700 bg-emerald-950/50 py-3 text-center text-emerald-400 hover:border-emerald-600 hover:bg-emerald-950/70 active:bg-emerald-950/80 sm:py-2.5"
         >
           run
         </Link>
@@ -217,7 +217,7 @@ export function SimulateConfig({
         <button
           type="button"
           onClick={onRunCsv}
-          className="block w-full border border-emerald-700 bg-emerald-950/50 py-2.5 text-center text-emerald-400 hover:border-emerald-600 hover:bg-emerald-950/70"
+          className="block w-full min-h-[44px] border border-emerald-700 bg-emerald-950/50 py-3 text-center text-emerald-400 hover:border-emerald-600 hover:bg-emerald-950/70 active:bg-emerald-950/80 sm:py-2.5"
         >
           run
         </button>

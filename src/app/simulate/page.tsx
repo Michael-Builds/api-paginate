@@ -138,8 +138,8 @@ function SimulateContent() {
           glass
         />
       </header>
-      <div className="relative z-10 mx-auto w-[90%] max-w-full px-4 py-6">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[500px_1fr]">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-3 py-4 sm:px-4 sm:py-6">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-[minmax(280px,500px)_1fr]">
           <SimulateConfig
             source={source}
             setSource={setSource}

@@ -39,13 +39,13 @@ export function StatusBadge({ status, message }: StatusBadgeProps) {
   const config = statusConfig[status];
   return (
     <div
-      className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium ${config.className}`}
+      className={`inline-flex max-w-full min-w-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium ${config.className}`}
       role="status"
     >
-      <span className="text-sm" aria-hidden>
+      <span className="shrink-0 text-sm" aria-hidden>
         {config.icon}
       </span>
-      <span>{message ?? config.label}</span>
+      <span className="min-w-0 truncate">{message ?? config.label}</span>
     </div>
   );
 }

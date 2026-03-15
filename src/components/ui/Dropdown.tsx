@@ -52,9 +52,9 @@ export function Dropdown<T extends string>({
         type="button"
         onClick={() => !disabled && setOpen((o) => !o)}
         disabled={disabled}
-        className="flex w-full items-center justify-between border border-zinc-700 bg-zinc-900/80 px-3 py-2.5 text-left text-zinc-200 transition-colors hover:border-zinc-600 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600/30 disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex min-h-[44px] w-full items-center justify-between border border-zinc-700 bg-zinc-900/80 px-3 py-2.5 text-left text-zinc-200 transition-colors hover:border-zinc-600 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600/30 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0"
       >
-        <span className={selected ? '' : 'text-zinc-500'}>
+        <span className={`min-w-0 truncate ${selected ? '' : 'text-zinc-500'}`}>
           {selected?.label ?? placeholder}
         </span>
         <svg
@@ -81,7 +81,7 @@ export function Dropdown<T extends string>({
                 onChange(opt.value);
                 setOpen(false);
               }}
-              className={`cursor-pointer px-3 py-2.5 text-sm transition-colors hover:bg-zinc-800 ${
+              className={`cursor-pointer px-3 py-3 text-sm transition-colors hover:bg-zinc-800 active:bg-zinc-700 sm:py-2.5 ${
                 opt.value === value
                   ? 'bg-emerald-950/50 text-emerald-400'
                   : 'text-zinc-300'
