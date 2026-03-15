@@ -40,6 +40,7 @@ export function AnimatedBackground() {
         className="absolute inset-0 h-full w-full animate-bg-flow"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
+        viewBox="0 0 100 100"
       >
         <defs>
           <linearGradient id="wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -50,16 +51,16 @@ export function AnimatedBackground() {
           </linearGradient>
         </defs>
         <path
-          d="M0 15 Q 20% 35, 40% 20 T 80% 30 T 100% 18 L 100% 100 L 0 100 Z"
+          d="M0 15 Q 20 35, 40 20 T 80 30 T 100 18 L 100 100 L 0 100 Z"
           fill="url(#wave-grad)"
         />
         <path
-          d="M0 55 Q 35% 35, 55% 50 T 100% 42 L 100% 100 L 0 100 Z"
+          d="M0 55 Q 35 35, 55 50 T 100 42 L 100 100 L 0 100 Z"
           fill="url(#wave-grad)"
           opacity="0.8"
         />
         <path
-          d="M0 85 Q 25% 65, 50% 80 T 100% 70 L 100% 100 L 0 100 Z"
+          d="M0 85 Q 25 65, 50 80 T 100 70 L 100 100 L 0 100 Z"
           fill="url(#wave-grad)"
           opacity="0.6"
           className="animate-bg-flow-2"

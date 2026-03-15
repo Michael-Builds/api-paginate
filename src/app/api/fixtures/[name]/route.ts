@@ -12,7 +12,11 @@ export async function GET(
   if (!FIXTURES.includes(name)) {
     return NextResponse.json({ error: 'Fixture not found' }, { status: 404 });
   }
-  const filePath = path.join(process.cwd(), '..', 'data', 'fixtures', `${name}.json`);
+  // Vercel / standalone: read from public/fixtures (shipped with web app)
+  const publicPath = path.join(process.cwd(), 'public', 'fixtures', `${name}.json`);
+  // Local monorepo: read from parent package data/fixtures
+  const parentPath = path.join(process.cwd(), '..', 'data', 'fixtures', `${name}.json`);
+  const filePath = fs.existsSync(publicPath) ? publicPath : parentPath;
   try {
     const raw = fs.readFileSync(filePath, 'utf-8');
     const data = JSON.parse(raw);
