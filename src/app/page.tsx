@@ -21,7 +21,7 @@ export default function Home() {
         <div className="mx-auto max-w-2xl text-center">
           {/* Badge */}
           <p className="mb-6 text-sm font-medium tracking-wide text-emerald-400/90">
-            Laravel-style paginator for Node
+            Paginate arrays, get JSON
           </p>
 
           <h1 className="mb-6 text-5xl font-bold tracking-tight text-zinc-50 sm:text-6xl">
@@ -58,9 +58,9 @@ export default function Home() {
             </p>
             <code className="block overflow-x-auto text-sm text-zinc-300">
               <span className="text-zinc-500">{"// ESM: "}</span>
-              <span className="text-violet-400">import</span> {"{ paginateFromRequest }"} <span className="text-violet-400">from</span> <span className="text-amber-400">&quot;laravel-paginate&quot;</span>;
+              <span className="text-violet-400">import</span> {"{ paginateFromRequest }"} <span className="text-violet-400">from</span> <span className="text-amber-400">&quot;paginate-json&quot;</span>;
               {"\n"}
-              <span className="text-zinc-500">{"// CommonJS: const { paginateFromRequest } = require('paginator');"}</span>
+              <span className="text-zinc-500">{"// CommonJS: const { paginateFromRequest } = require('paginate-json');"}</span>
               {"\n"}
               <span className="text-violet-400">const</span> users ={" "}
               <span className="text-violet-400">await</span>{" "}
@@ -77,7 +77,7 @@ export default function Home() {
 
           <p className="mt-8 text-sm text-zinc-500">
             <code className="rounded bg-zinc-800/80 px-2 py-1 text-zinc-400">
-              npm install laravel-paginate
+              npm install paginate-json
             </code>
           </p>
         </div>

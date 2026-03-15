@@ -2,7 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { paginate, configure } from 'laravel-paginate';
+import { paginate, configure } from 'paginate-json';
 import { Header } from '@/components/layout';
 import { SimulateConfig, SimulateOutput } from '@/components/simulate';
 import { parseCSV, FIXTURE_ROUTES } from '@/lib';
@@ -128,7 +128,7 @@ function SimulateContent() {
       <Header
         links={SIMULATE_LINKS}
         activeHref="/simulate"
-        subtitle="use in your return · Laravel-style"
+        subtitle="use in your return · data, meta, links"
       />
       <div className="mx-auto w-[90%] max-w-full px-4 py-6">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[500px_1fr]">

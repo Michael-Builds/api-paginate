@@ -1,6 +1,6 @@
 # Paginator — Web
 
-Landing page, documentation, and interactive simulator for **Paginator** (the [npm package](https://www.npmjs.com/package/paginator)). Built with Next.js and Tailwind CSS.
+Landing page, documentation, and interactive simulator for **paginate-json** (the [npm package](https://www.npmjs.com/package/paginate-json)). Built with Next.js and Tailwind CSS.
 
 ## What’s in this repo
 
@@ -24,7 +24,7 @@ git commit -m "Your message"
 git push origin main
 ```
 
-If you run `git push` from the parent (paginator) directory, you’ll push the main package repo instead. Keep the two repos separate: main package = push from repo root; web app = push from `web/`.
+If you run `git push` from the parent (paginator) directory, you’ll push the main package repo instead. Keep the two repos separate: main package (paginate-json) = push from repo root; web app = push from `web/`.
 
 ## Getting started
 
