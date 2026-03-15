@@ -56,13 +56,14 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/80 shadow-lg">
+          <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/80 text-left shadow-lg">
             <div className="border-b border-zinc-800 bg-zinc-900/50 px-4 py-2 text-xs text-zinc-500">
               Use in your return
             </div>
-            <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
+            <pre className="overflow-x-auto whitespace-pre p-4 text-left text-sm leading-relaxed">
               <code className="text-zinc-300">
-                <span className="text-zinc-600">{"// ESM / TypeScript\n"}</span>
+                <span className="text-zinc-600">{"    // ESM / TypeScript\n"}</span>
+                <span className="text-zinc-600">{"    "}</span>
                 <span className="text-violet-400">import</span>
                 {" "}
                 <span className="text-cyan-400">{"{ paginateFromRequest }"}</span>
@@ -72,12 +73,14 @@ export default function Home() {
                 <span className="text-amber-400">&apos;api-paginate&apos;</span>
                 <span className="text-zinc-500">;</span>
                 {"\n"}
-                <span className="text-zinc-600">{"// CommonJS: const { paginateFromRequest } = require('api-paginate');\n\n"}</span>
+                <span className="text-zinc-600">{"    // CommonJS: const { paginateFromRequest } = require('api-paginate');\n\n"}</span>
+                <span className="text-zinc-600">{"    "}</span>
                 <span className="text-violet-400">const</span> users ={" "}
                 <span className="text-violet-400">await</span>{" "}
                 <span className="text-cyan-400">User.find</span>
                 <span className="text-zinc-500">().lean();</span>
                 {"\n"}
+                <span className="text-zinc-600">{"    "}</span>
                 <span className="text-cyan-400">return</span> res.
                 <span className="text-cyan-400">json</span>
                 <span className="text-zinc-500">(</span>
@@ -85,8 +88,8 @@ export default function Home() {
                 <span className="text-zinc-500">(req, users, {"{ per_page: "}</span>
                 <span className="text-emerald-400">15</span>
                 <span className="text-zinc-500">{" }));"}</span>
-                {"\n\n"}
-                <span className="text-zinc-600">{"// returns data, meta, links — ready for users"}</span>
+                {"\n"}
+                <span className="text-zinc-600">{"    // returns data, meta, links — ready for users"}</span>
               </code>
             </pre>
           </div>
