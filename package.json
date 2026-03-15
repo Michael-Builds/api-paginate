@@ -18,11 +18,11 @@
   "author": "Kabanda Kpanti Michael <michaelkpantiramp@gmail.com> (https://github.com/Michael-Builds)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Michael-Builds/paginate-json.git"
+    "url": "git+https://github.com/Michael-Builds/api-paginate.git"
   },
-  "homepage": "https://github.com/Michael-Builds/paginate-json#readme",
+  "homepage": "https://github.com/Michael-Builds/api-paginate#readme",
   "bugs": {
-    "url": "https://github.com/Michael-Builds/paginate-json/issues"
+    "url": "https://github.com/Michael-Builds/api-paginate/issues"
   },
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts",
