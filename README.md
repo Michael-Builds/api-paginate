@@ -1,4 +1,4 @@
-# paginate-json
+# api-paginate
 
 Paginate arrays in **Node** (and browsers). In-memory pagination for arrays. Use it in your return when sending data to users—in controllers, API routes, and try/catch blocks. Works with any array, regardless of ORM or database.
 
@@ -17,10 +17,10 @@ Returns JSON with `data`, `meta`, and `links`—ready to send. Configure once, p
 ## Installation
 
 ```bash
-npm install paginate-json
+npm install api-paginate
 ```
 
-The package supports both **CommonJS** (`require`) and **ESM** (`import`). Use `require('paginate-json')` in Node CommonJS and `import { ... } from 'paginate-json'` in ESM or TypeScript.
+The package supports both **CommonJS** (`require`) and **ESM** (`import`). Use `require('api-paginate')` in Node CommonJS and `import { ... } from 'api-paginate'` in ESM or TypeScript.
 
 ## Usage
 
@@ -28,10 +28,10 @@ The package supports both **CommonJS** (`require`) and **ESM** (`import`). Use `
 
 ```javascript
 // CommonJS
-const { configure } = require('paginate-json');
+const { configure } = require('api-paginate');
 
 // ESM / TypeScript
-import { configure } from 'paginate-json';
+import { configure } from 'api-paginate';
 
 configure({ baseUrl: process.env.API_BASE_URL || 'https://myserver.com' });
 ```
@@ -40,10 +40,10 @@ configure({ baseUrl: process.env.API_BASE_URL || 'https://myserver.com' });
 
 ```javascript
 // CommonJS
-const { paginate, paginateFromRequest } = require('paginate-json');
+const { paginate, paginateFromRequest } = require('api-paginate');
 
 // ESM / TypeScript
-import { paginate, paginateFromRequest } from 'paginate-json';
+import { paginate, paginateFromRequest } from 'api-paginate';
 
 // paginate:
 return res.json(paginate(docs, { route: '/users', current_page: 1, per_page: 20 }));
@@ -58,10 +58,10 @@ Both CommonJS and ESM are supported:
 
 ```javascript
 // CommonJS
-const { paginateFromRequest, configure } = require('paginate-json');
+const { paginateFromRequest, configure } = require('api-paginate');
 
 // ESM / TypeScript
-import { paginateFromRequest, configure } from 'paginate-json';
+import { paginateFromRequest, configure } from 'api-paginate';
 
 configure({ baseUrl: process.env.API_BASE_URL });
 
@@ -89,7 +89,7 @@ Base URL is read from config—never pass it in return statements. In the browse
 
 ```javascript
 // app/api/users/route.js
-import { paginate } from 'paginate-json';
+import { paginate } from 'api-paginate';
 
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
@@ -108,9 +108,9 @@ export async function GET(request) {
 Paginator throws `PaginatorError` when validation fails (invalid data, unsafe `pageParam`, etc.):
 
 ```javascript
-// CommonJS: const { paginate, PaginatorError } = require('paginate-json');
+// CommonJS: const { paginate, PaginatorError } = require('api-paginate');
 // ESM / TypeScript:
-import { paginate, PaginatorError } from 'paginate-json';
+import { paginate, PaginatorError } from 'api-paginate';
 
 try {
   return res.json(paginate(docs, { route: '/users', per_page: 20 }));
@@ -182,7 +182,7 @@ npm run build    # build dist (cjs + esm + types)
 npm test         # run tests
 ```
 
-The docs and interactive simulator live in a separate repo (see the **paginate-json-web** repository).
+The docs and interactive simulator live in a separate repo (see the **api-paginate-web** repository).
 
 ---
 
