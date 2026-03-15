@@ -7,11 +7,11 @@ const paginateJsonPath = path.join(projectRoot, "dist", "index.mjs");
 const tailwindPath = path.join(webDir, "node_modules", "tailwindcss");
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["paginate-json"],
+  transpilePackages: ["api-paginate"],
   turbopack: {
     root: projectRoot,
     resolveAlias: {
-      "paginate-json": paginateJsonPath,
+      "api-paginate": paginateJsonPath,
       tailwindcss: tailwindPath,
     },
   },
@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
     config.resolve = config.resolve ?? {};
     config.resolve.alias = {
       ...config.resolve.alias,
-      "paginate-json": paginateJsonPath,
+      "api-paginate": paginateJsonPath,
       tailwindcss: tailwindPath,
     };
     return config;

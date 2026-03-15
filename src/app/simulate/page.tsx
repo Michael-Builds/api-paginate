@@ -2,7 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { paginate, configure } from 'paginate-json';
+import { paginate, configure } from 'api-paginate';
 import { Header } from '@/components/layout';
 import { SimulateConfig, SimulateOutput } from '@/components/simulate';
 import { parseCSV, FIXTURE_ROUTES } from '@/lib';
