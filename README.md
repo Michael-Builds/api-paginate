@@ -13,6 +13,20 @@ Landing page, documentation, and interactive simulator for **api-paginate** (the
 - Node 18+
 - The **api-paginate** package (local link or published): this app depends on it for the simulator
 
+## Deploy to Vercel
+
+1. Push this repo (the full repo with `web/` inside) to GitHub (e.g. `Michael-Builds/api-paginate`).
+2. Go to [vercel.com](https://vercel.com) → **Add New** → **Project** → Import your `api-paginate` repo.
+3. Set **Root Directory** to `web` (click Edit, set to `web`).
+4. Set **Install Command** to:
+   ```bash
+   cd .. && npm install && npm run build && cd web && npm install
+   ```
+   so the parent `api-paginate` package is built and the `file:..` dependency resolves.
+5. Leave **Build Command** as `npm run build`, **Output Directory** as default.
+6. Deploy. Your site will be at `https://api-paginate.vercel.app` (or the project name you choose).
+7. The npm package’s **homepage** in `package.json` is set to `https://api-paginate.vercel.app` so the npm page links here.
+
 ## Pushing to GitHub
 
 This repo should contain **only the web app**, not the main Paginator package. Always run git commands from inside the **web** directory:
