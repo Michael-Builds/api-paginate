@@ -34,7 +34,7 @@ export default function DocsPage() {
             Documentation
           </h1>
           <p className="text-lg text-zinc-400">
-            Use paginator in your return when sending data to users. Laravel-style in-memory pagination for Node and browsers.
+            Laravel-style paginator for Node. Use it in your return when sending data to users—in-memory array pagination for any stack.
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export default function DocsPage() {
             <h2 className="text-xl font-semibold text-zinc-100">Overview</h2>
           </div>
           <p className="mb-4 leading-relaxed text-zinc-400">
-            Paginator takes any array and returns Laravel-style{' '}
+            Takes any array and returns Laravel-style{' '}
             <code className="rounded bg-emerald-950/50 px-1.5 py-0.5 text-emerald-400">data</code>,{' '}
             <code className="rounded bg-amber-950/50 px-1.5 py-0.5 text-amber-400">meta</code>,{' '}
             <code className="rounded bg-violet-950/50 px-1.5 py-0.5 text-violet-400">links</code>.
@@ -79,10 +79,10 @@ export default function DocsPage() {
                 <span className="text-violet-400">import</span>{' '}
                 <span className="text-cyan-400">&#123; paginateFromRequest &#125;</span>{' '}
                 <span className="text-violet-400">from</span>{' '}
-                <span className="text-amber-400">&apos;paginator&apos;</span>
+                <span className="text-amber-400">&apos;laravel-paginate&apos;</span>
                 <span className="text-zinc-500">;</span>
                 {'\n'}
-                <span className="text-zinc-600">// CommonJS: const &#123; paginateFromRequest &#125; = require(&apos;paginator&apos;);</span>{'\n\n'}
+                <span className="text-zinc-600">// CommonJS: const &#123; paginateFromRequest &#125; = require(&apos;laravel-paginate&apos;);</span>{'\n\n'}
                 <span className="text-violet-400">const</span> users ={' '}
                 <span className="text-violet-400">await</span>{' '}
                 <span className="text-cyan-400">User.find</span>
@@ -108,7 +108,7 @@ export default function DocsPage() {
           </div>
           <p className="mb-4 text-zinc-400">Install via npm or yarn:</p>
           <div className="mb-6 overflow-hidden rounded-xl border border-amber-900/40 bg-linear-to-r from-amber-950/30 to-zinc-950/80 p-4 font-mono">
-            <span className="text-amber-400">$</span> npm install paginator
+            <span className="text-amber-400">$</span> npm install laravel-paginate
           </div>
           <p className="mb-4 text-zinc-400">The package ships as CommonJS and ESM. TypeScript types are included.</p>
           <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
@@ -118,13 +118,13 @@ export default function DocsPage() {
                 <span className="text-violet-400">const</span> &#123; paginate &#125; ={' '}
                 <span className="text-violet-400">require</span>
                 <span className="text-zinc-500">(</span>
-                <span className="text-amber-400">&apos;paginator&apos;</span>
+                <span className="text-amber-400">&apos;laravel-paginate&apos;</span>
                 <span className="text-zinc-500">);</span>
                 {'\n\n'}
                 <span className="text-zinc-600">// ESM / TypeScript</span>{'\n'}
                 <span className="text-violet-400">import</span> &#123; paginate &#125;{' '}
                 <span className="text-violet-400">from</span>{' '}
-                <span className="text-amber-400">&apos;paginator&apos;</span>
+                <span className="text-amber-400">&apos;laravel-paginate&apos;</span>
                 <span className="text-zinc-500">;</span>
               </code>
             </pre>
@@ -138,7 +138,7 @@ export default function DocsPage() {
             <h2 className="text-xl font-semibold text-zinc-100">Passing Data</h2>
           </div>
           <p className="mb-8 text-zinc-400">
-            Paginator accepts any array. Below are common formats from different ORMs.
+            Accepts any array. Below are common formats from different ORMs.
           </p>
 
           <div className="space-y-6">
@@ -356,8 +356,8 @@ export default function DocsPage() {
               <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
                 <pre className="overflow-x-auto text-sm leading-relaxed">
                   <code>
-                    <span className="text-zinc-600">// ESM: import &#123; paginateFromRequest, configure &#125; from &apos;paginator&apos;;</span>{'\n'}
-                    <span className="text-zinc-600">// CommonJS: const &#123; paginateFromRequest, configure &#125; = require(&apos;paginator&apos;);</span>{'\n\n'}
+                    <span className="text-zinc-600">// ESM: import &#123; paginateFromRequest, configure &#125; from &apos;laravel-paginate&apos;;</span>{'\n'}
+                    <span className="text-zinc-600">// CommonJS: const &#123; paginateFromRequest, configure &#125; = require(&apos;laravel-paginate&apos;);</span>{'\n\n'}
                     <span className="text-cyan-400">configure</span>({'{ baseUrl: process.env.API_BASE_URL }'});{'\n\n'}
                     <span className="text-cyan-400">app.get</span>
                     <span className="text-zinc-500">(</span>
@@ -445,7 +445,7 @@ export default function DocsPage() {
           <div className="overflow-hidden rounded-2xl border border-emerald-800/40 bg-linear-to-br from-emerald-950/40 to-zinc-950/80 p-8 shadow-xl">
             <h2 className="mb-3 text-xl font-semibold text-zinc-100">Try it in the Simulator</h2>
             <p className="mb-6 text-zinc-400">
-              See pagination in action—use pre-built fixtures or paste CSV. In your API, use paginator in the return (e.g. <code className="rounded bg-zinc-800/80 px-1 text-emerald-400">res.json(paginateFromRequest(...))</code>).
+              See pagination in action—use pre-built fixtures or paste CSV. In your API, use laravel-paginate in the return (e.g. <code className="rounded bg-zinc-800/80 px-1 text-emerald-400">res.json(paginateFromRequest(...))</code>).
             </p>
             <Link
               href="/simulate"

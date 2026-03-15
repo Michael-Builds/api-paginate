@@ -1,17 +1,17 @@
 import path from "path";
 import type { NextConfig } from "next";
 
-const projectRoot = path.resolve(process.cwd(), ".."); // paginator/
+const projectRoot = path.resolve(process.cwd(), ".."); // package root
 const webDir = process.cwd(); // web/
-const paginatorPath = path.join(projectRoot, "dist", "index.mjs");
+const laravelPaginatePath = path.join(projectRoot, "dist", "index.mjs");
 const tailwindPath = path.join(webDir, "node_modules", "tailwindcss");
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["paginator"],
+  transpilePackages: ["laravel-paginate"],
   turbopack: {
     root: projectRoot,
     resolveAlias: {
-      paginator: paginatorPath,
+      "laravel-paginate": laravelPaginatePath,
       tailwindcss: tailwindPath,
     },
   },
@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
     config.resolve = config.resolve ?? {};
     config.resolve.alias = {
       ...config.resolve.alias,
-      paginator: paginatorPath,
+      "laravel-paginate": laravelPaginatePath,
       tailwindcss: tailwindPath,
     };
     return config;

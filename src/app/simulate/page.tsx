@@ -2,7 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { paginate, configure } from '../../../../dist/index.mjs';
+import { paginate, configure } from 'laravel-paginate';
 import { Header } from '@/components/layout';
 import { SimulateConfig, SimulateOutput } from '@/components/simulate';
 import { parseCSV, FIXTURE_ROUTES } from '@/lib';
