@@ -28,27 +28,8 @@ export default function DocsPage() {
         <Header links={DOCS_LINKS} activeHref="/docs" glass />
       </nav>
 
-      <main className="relative z-10 mx-auto flex max-w-6xl gap-8 px-3 py-8 sm:px-4 sm:py-10 md:px-6 md:py-12 lg:gap-16">
-        {/* Sticky sidebar nav — desktop */}
-        <aside className="hidden shrink-0 lg:block lg:w-44 xl:w-52">
-          <nav className="sticky top-24 space-y-0.5">
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-              On this page
-            </p>
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="flex items-baseline gap-2 rounded-md py-1.5 pr-2 text-sm text-zinc-500 transition-colors hover:text-zinc-200"
-              >
-                <span className="font-mono text-xs text-zinc-600">{item.num}</span>
-                <span>{item.label}</span>
-              </a>
-            ))}
-          </nav>
-        </aside>
-
-        <div className="min-w-0 flex-1">
+      {/* Single-column docs layout (no left sidebar) */}
+      <main className="relative z-10 mx-auto max-w-4xl px-3 py-8 sm:px-4 sm:py-10 md:px-6 md:py-12">
         {/* Hero */}
         <div className="mb-10 rounded-2xl border border-zinc-800/60 bg-linear-to-br from-zinc-900/90 via-zinc-950/90 to-zinc-950 p-5 shadow-2xl ring-1 ring-white/5 sm:mb-12 sm:p-6 md:mb-16 md:p-8">
           <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.2em] text-emerald-400/90 sm:text-xs sm:tracking-[0.25em]">
@@ -519,7 +500,6 @@ export default function DocsPage() {
         <footer className="border-t border-zinc-800/60 pt-8 text-center text-xs text-zinc-600">
           api-paginate · array pagination for Node
         </footer>
-        </div>
       </main>
     </div>
   );

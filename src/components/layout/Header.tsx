@@ -19,42 +19,54 @@ export function Header({ links, activeHref, subtitle, className = '', glass = fa
   const brandLink = links.find((l) => l.href === '/' && l.label.toLowerCase() === 'paginator');
   const navLinks = links.filter((l) => !(l.href === '/' && l.label.toLowerCase() === 'paginator'));
 
+  const linkClass = (isBrand: boolean, isActive: boolean) =>
+    'min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md text-sm md:min-h-0 md:min-w-0 md:justify-start ' +
+    (isActive
+      ? 'cursor-pointer text-emerald-600 hover:text-emerald-500'
+      : isBrand
+        ? 'cursor-pointer font-semibold text-zinc-100 hover:text-zinc-50'
+        : 'cursor-pointer text-zinc-500 hover:text-zinc-400');
+
   return (
     <header
       className={`${glass ? glassClasses : defaultClasses} ${className}`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 overflow-hidden">
-        {/* Left: brand only (mobile: Paginator alone on left) */}
-        <div className="shrink-0">
+        {/* Mobile: brand left only. Md+: all links left (original layout) */}
+        <div className="flex shrink-0 items-center gap-2 md:min-w-0 md:flex-1 md:gap-6">
           {brandLink && (
             <Link
               href={brandLink.href}
-              className="flex items-center font-semibold text-zinc-100 min-h-[44px] min-w-[44px] justify-center rounded-md text-sm sm:min-h-0 sm:min-w-0 sm:justify-start cursor-pointer hover:text-zinc-50"
+              className={`${linkClass(true, false)} md:flex`}
             >
               {brandLink.label}
             </Link>
           )}
+          {/* Nav links: on mobile show in right group below; on md+ show here with brand */}
+          <div className="hidden md:flex md:items-center md:gap-6">
+            {navLinks.map(({ href, label }) => {
+              const isActive = activeHref === href;
+              return (
+                <Link key={href + label} href={href} className={linkClass(false, isActive)}>
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
         </div>
-        {/* Right: Simulate + Docs (and subtitle) — pushed to extreme right on mobile */}
-        <div className="ml-auto flex min-w-0 flex-shrink-0 items-center gap-2 sm:gap-6">
-          {navLinks.map(({ href, label }) => {
-            const isActive = activeHref === href;
-            return (
-              <Link
-                key={href + label}
-                href={href}
-                className={
-                  'min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md text-sm sm:min-h-0 sm:min-w-0 sm:justify-start ' +
-                  (isActive
-                    ? 'cursor-pointer text-emerald-600 hover:text-emerald-500'
-                    : 'cursor-pointer text-zinc-500 hover:text-zinc-400')
-                }
-              >
-                {label}
-              </Link>
-            );
-          })}
-          {subtitle && <span className="hidden text-xs text-zinc-600 sm:inline-block sm:truncate sm:max-w-[240px] md:max-w-none">{subtitle}</span>}
+        {/* Mobile: Simulate + Docs (and subtitle) on extreme right. Md+: subtitle only (original) */}
+        <div className="ml-auto flex shrink-0 items-center gap-2 md:gap-6">
+          <div className="flex items-center gap-2 md:hidden">
+            {navLinks.map(({ href, label }) => {
+              const isActive = activeHref === href;
+              return (
+                <Link key={href + label} href={href} className={linkClass(false, isActive)}>
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
+          {subtitle && <span className="hidden shrink-0 text-xs text-zinc-600 md:inline-block md:truncate md:max-w-[240px] lg:max-w-none">{subtitle}</span>}
         </div>
       </div>
     </header>
