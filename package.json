@@ -1,7 +1,7 @@
 {
-  "name": "laravel-paginate",
+  "name": "paginate-json",
   "version": "1.0.0",
-  "description": "Laravel-style paginator for Node. In-memory array pagination—data, meta, links.",
+  "description": "Paginate arrays for Node and browsers. Returns JSON with data, meta, and links—ready for API responses.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -13,8 +13,17 @@
     }
   },
   "files": ["dist", "README.md"],
-  "keywords": ["pagination", "array", "laravel", "node", "api", "express", "res.json"],
+  "keywords": ["pagination", "array", "node", "api", "express", "json", "res.json", "meta", "links"],
   "license": "MIT",
+  "author": "Kabanda Kpanti Michael <michaelkpantiramp@gmail.com> (https://github.com/Michael-Builds)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Michael-Builds/paginate-json.git"
+  },
+  "homepage": "https://github.com/Michael-Builds/paginate-json#readme",
+  "bugs": {
+    "url": "https://github.com/Michael-Builds/paginate-json/issues"
+  },
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts",
     "test": "vitest run",
