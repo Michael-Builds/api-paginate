@@ -353,36 +353,52 @@ export default function DocsPage() {
           <div className="space-y-8">
             <div>
               <h3 className="mb-3 font-semibold text-zinc-200">Express</h3>
-              <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
-                <pre className="overflow-x-auto text-sm leading-relaxed">
-                  <code>
-                    <span className="text-zinc-600">// ESM: import &#123; paginateFromRequest, configure &#125; from &apos;api-paginate&apos;;</span>{'\n'}
-                    <span className="text-zinc-600">// CommonJS: const &#123; paginateFromRequest, configure &#125; = require(&apos;api-paginate&apos;);</span>{'\n\n'}
-                    <span className="text-cyan-400">configure</span>({'{ baseUrl: process.env.API_BASE_URL }'});{'\n\n'}
-                    <span className="text-cyan-400">app.get</span>
-                    <span className="text-zinc-500">(</span>
-                    <span className="text-amber-400">&apos;/users&apos;</span>
-                    <span className="text-zinc-500">,</span>{' '}
-                    <span className="text-violet-400">async</span>{' '}
-                    <span className="text-zinc-500">(req, res) =&gt; {'{'}</span>{'\n'}
-                    {'  '}<span className="text-violet-400">try</span> {'{'}{'\n'}
-                    {'    '}<span className="text-violet-400">const</span> users ={' '}
-                    <span className="text-violet-400">await</span>{' '}
-                    <span className="text-cyan-400">User.find</span>
-                    <span className="text-zinc-500">().lean();</span>{'\n'}
-                    {'    '}<span className="text-cyan-400">res.json</span>
-                    <span className="text-zinc-500">(</span>
-                    <span className="text-cyan-400">paginateFromRequest</span>
-                    <span className="text-zinc-500">(req, users, {'{ per_page: 15 }'}));</span>{'\n'}
-                    {'  '}<span className="text-zinc-500">{'}'} <span className="text-violet-400">catch</span> {'(err)'} {'{'}</span>{'\n'}
-                    {'    '}<span className="text-cyan-400">res.status</span>
-                    <span className="text-zinc-500">(</span>
-                    <span className="text-emerald-400">500</span>
-                    <span className="text-zinc-500">).json({'{ error: err.message }'});</span>{'\n'}
-                    {'  '}<span className="text-zinc-500">{'}'}</span>{'\n'}
-                    <span className="text-zinc-500">{'});'}</span>
-                  </code>
-                </pre>
+              <p className="mb-2 text-sm text-zinc-500">Configure once in app.ts or server.ts; in route files only use paginateFromRequest.</p>
+              <div className="space-y-3">
+                <div className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
+                  <div className="mb-2 text-xs text-zinc-500">app.ts or server.ts (entry point)</div>
+                  <pre className="overflow-x-auto text-sm leading-relaxed">
+                    <code>
+                      <span className="text-violet-400">import</span> &#123; configure &#125; <span className="text-violet-400">from</span> <span className="text-amber-400">&apos;api-paginate&apos;</span>
+                      <span className="text-zinc-500">;</span>{'\n\n'}
+                      <span className="text-cyan-400">configure</span>({'{ baseUrl: process.env.API_BASE_URL }'}
+                      <span className="text-zinc-500">);</span>
+                    </code>
+                  </pre>
+                </div>
+                <div className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
+                  <div className="mb-2 text-xs text-zinc-500">routes/users.ts (no configure here)</div>
+                  <pre className="overflow-x-auto text-sm leading-relaxed">
+                    <code>
+                      <span className="text-violet-400">import</span> &#123; paginateFromRequest &#125; <span className="text-violet-400">from</span> <span className="text-amber-400">&apos;api-paginate&apos;</span>
+                      <span className="text-zinc-500">;</span>{'\n\n'}
+                      <span className="text-cyan-400">app.get</span>
+                      <span className="text-zinc-500">(</span>
+                      <span className="text-amber-400">&apos;/users&apos;</span>
+                      <span className="text-zinc-500">,</span>{' '}
+                      <span className="text-violet-400">async</span>{' '}
+                      <span className="text-zinc-500">(req, res) =&gt; {'{'}</span>{'\n'}
+                      {'  '}<span className="text-violet-400">try</span> {'{'}{'\n'}
+                      {'    '}<span className="text-violet-400">const</span> users ={' '}
+                      <span className="text-violet-400">await</span>{' '}
+                      <span className="text-cyan-400">User.find</span>
+                      <span className="text-zinc-500">().lean();</span>{'\n'}
+                      {'    '}<span className="text-cyan-400">res.json</span>
+                      <span className="text-zinc-500">(</span>
+                      <span className="text-cyan-400">paginateFromRequest</span>
+                      <span className="text-zinc-500">(req, users, &#123; route: </span>
+                      <span className="text-amber-400">&apos;/users&apos;</span>
+                      <span className="text-zinc-500">, per_page: 15 &#125;));</span>{'\n'}
+                      {'  '}<span className="text-zinc-500">{'}'} <span className="text-violet-400">catch</span> {'(err)'} {'{'}</span>{'\n'}
+                      {'    '}<span className="text-cyan-400">res.status</span>
+                      <span className="text-zinc-500">(</span>
+                      <span className="text-emerald-400">500</span>
+                      <span className="text-zinc-500">).json({'{ error: err.message }'});</span>{'\n'}
+                      {'  '}<span className="text-zinc-500">{'}'}</span>{'\n'}
+                      <span className="text-zinc-500">{'});'}</span>
+                    </code>
+                  </pre>
+                </div>
               </div>
             </div>
             <div>
