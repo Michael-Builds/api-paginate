@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .cache/
-web/.next/
 *.log
 .DS_Store
+
+# Web app lives in its own repo
+web/

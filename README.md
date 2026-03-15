@@ -12,40 +12,6 @@ Laravel-style in-memory pagination for arrays. Use it in your return when sendin
 - **TypeScript** — Types included
 - **Small** — No database queries, no heavy dependencies
 
-## Try it in the browser
-
-```bash
-npm run fixtures   # generate fixture data (required for simulate)
-npm run web       # start Next.js on http://localhost:3001
-```
-
-Open http://localhost:3001 — landing, docs, and simulator. In the simulator, choose an ORM fixture, set total records, configure route and `per_page`, then paginate. Or paste your own CSV. Links update in the response and you can share the URL.
-
-## Development
-
-From the project root:
-
-```bash
-# Install dependencies
-npm install
-
-# Build the paginator package
-npm run build
-
-# Run tests
-npm test
-```
-
-To run the web app (landing, docs, simulator):
-
-```bash
-# 1. Generate fixture data (required for simulate)
-npm run fixtures
-
-# 2. Start the web app on http://localhost:3001
-npm run web
-```
-
 ## Installation
 
 ```bash
@@ -201,6 +167,20 @@ try {
 - **`data`** — Slice of items for the current page
 - **`meta`** — Pagination metadata; `from` and `to` are 1-based (e.g. "items 16–30 of 47")
 - **`links`** — `first`, `prev`, `next`, `last` URLs; `null` when not applicable (e.g. `prev` on page 1)
+
+---
+
+## Development (this package)
+
+From the repository root:
+
+```bash
+npm install
+npm run build    # build dist (cjs + esm + types)
+npm test         # run tests
+```
+
+The docs and interactive simulator live in a separate repo (see the **paginator-web** repository).
 
 ---
 
