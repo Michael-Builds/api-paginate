@@ -9,12 +9,12 @@ const DOCS_LINKS = [
 ];
 
 const navItems = [
-  { href: '#overview', label: 'overview' },
-  { href: '#installation', label: 'install' },
-  { href: '#passing-data', label: 'data' },
-  { href: '#api-reference', label: 'api' },
-  { href: '#examples', label: 'examples' },
-  { href: '#simulator', label: 'simulator' },
+  { href: '#overview', label: 'Overview', num: '01' },
+  { href: '#installation', label: 'Installation', num: '02' },
+  { href: '#passing-data', label: 'Passing data', num: '03' },
+  { href: '#api-reference', label: 'API reference', num: '04' },
+  { href: '#examples', label: 'Examples', num: '05' },
+  { href: '#simulator', label: 'Simulator', num: '06' },
 ];
 
 export default function DocsPage() {
@@ -28,36 +28,62 @@ export default function DocsPage() {
         <Header links={DOCS_LINKS} activeHref="/docs" glass />
       </nav>
 
-      <main className="relative z-10 mx-auto max-w-4xl px-4 py-12 sm:px-6">
+      <main className="relative z-10 mx-auto flex max-w-6xl gap-12 px-4 py-12 sm:px-6 lg:gap-16">
+        {/* Sticky sidebar nav — desktop */}
+        <aside className="hidden shrink-0 lg:block lg:w-44 xl:w-52">
+          <nav className="sticky top-24 space-y-0.5">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+              On this page
+            </p>
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="flex items-baseline gap-2 rounded-md py-1.5 pr-2 text-sm text-zinc-500 transition-colors hover:text-zinc-200"
+              >
+                <span className="font-mono text-xs text-zinc-600">{item.num}</span>
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </nav>
+        </aside>
+
+        <div className="min-w-0 flex-1">
         {/* Hero */}
-        <div className="mb-12 rounded-2xl border border-zinc-800/60 bg-linear-to-br from-zinc-900/80 to-zinc-950/80 p-8 shadow-xl">
-          <h1 className="mb-2 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
+        <div className="mb-16 rounded-2xl border border-zinc-800/60 bg-linear-to-br from-zinc-900/90 via-zinc-950/90 to-zinc-950 p-8 shadow-2xl ring-1 ring-white/5">
+          <p className="mb-2 text-xs font-medium uppercase tracking-[0.25em] text-emerald-400/90">
+            api-paginate
+          </p>
+          <h1 className="mb-3 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl md:text-[2.5rem]">
             Documentation
           </h1>
-          <p className="text-lg text-zinc-400">
-            Paginate arrays in Node (and browsers). Returns JSON with data, meta, and links—use it in your return when sending data to users.
+          <p className="max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            Paginate arrays in Node (and browsers). Returns JSON with <span className="text-emerald-400/90">data</span>, <span className="text-amber-400/90">meta</span>, and <span className="text-violet-400/90">links</span>—use it in your return when sending data to users.
           </p>
         </div>
 
-        {/* Quick nav */}
-        <div className="mb-16 flex flex-wrap gap-2">
+        {/* Quick nav — mobile */}
+        <div className="mb-12 flex flex-wrap gap-2 lg:mb-16">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="cursor-pointer rounded-lg border border-zinc-700/80 bg-zinc-900/50 px-4 py-2 text-xs font-medium text-zinc-400 transition-all hover:border-emerald-500/50 hover:bg-emerald-950/20 hover:text-emerald-400"
+              className="cursor-pointer rounded-lg border border-zinc-700/80 bg-zinc-900/50 px-3 py-1.5 text-xs font-medium text-zinc-400 transition-all hover:border-emerald-500/50 hover:bg-emerald-950/20 hover:text-emerald-400"
             >
-              {item.label}
+              <span className="font-mono text-zinc-600">{item.num}</span>
+              <span className="ml-1.5">{item.label}</span>
             </a>
           ))}
         </div>
 
         {/* Overview */}
         <section id="overview" className="mb-20 scroll-mt-24">
-          <div className="mb-4 flex items-center gap-2">
-            <span className="h-px w-8 bg-emerald-500/60" />
-            <h2 className="text-xl font-semibold text-zinc-100">Overview</h2>
-          </div>
+          <div className="overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/50 pl-6 pr-6 pt-6 pb-6 border-l-4 border-l-emerald-500">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="font-mono text-sm font-medium text-emerald-400/80">01</span>
+              <span className="h-px flex-1 bg-emerald-500/30" />
+              <h2 className="text-xl font-semibold tracking-tight text-zinc-100">Overview</h2>
+            </div>
           <p className="mb-4 leading-relaxed text-zinc-400">
             Takes any array and returns JSON{' '}
             <code className="rounded bg-emerald-950/50 px-1.5 py-0.5 text-emerald-400">data</code>,{' '}
@@ -99,14 +125,17 @@ export default function DocsPage() {
               </code>
             </pre>
           </div>
+          </div>
         </section>
 
         {/* Installation */}
         <section id="installation" className="mb-20 scroll-mt-24">
-          <div className="mb-4 flex items-center gap-2">
-            <span className="h-px w-8 bg-amber-500/60" />
-            <h2 className="text-xl font-semibold text-zinc-100">Installation</h2>
-          </div>
+          <div className="overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/50 pl-6 pr-6 pt-6 pb-6 border-l-4 border-l-amber-500">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="font-mono text-sm font-medium text-amber-400/80">02</span>
+              <span className="h-px flex-1 bg-amber-500/30" />
+              <h2 className="text-xl font-semibold tracking-tight text-zinc-100">Installation</h2>
+            </div>
           <p className="mb-4 text-zinc-400">Install via npm or yarn:</p>
           <div className="mb-6 overflow-hidden rounded-xl border border-amber-900/40 bg-linear-to-r from-amber-950/30 to-zinc-950/80 p-4 font-mono">
             <span className="text-amber-400">$</span> npm install api-paginate
@@ -130,14 +159,17 @@ export default function DocsPage() {
               </code>
             </pre>
           </div>
+          </div>
         </section>
 
         {/* Passing Data */}
         <section id="passing-data" className="mb-20 scroll-mt-24">
-          <div className="mb-4 flex items-center gap-2">
-            <span className="h-px w-8 bg-cyan-500/60" />
-            <h2 className="text-xl font-semibold text-zinc-100">Passing Data</h2>
-          </div>
+          <div className="overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/50 pl-6 pr-6 pt-6 pb-6 border-l-4 border-l-cyan-500">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="font-mono text-sm font-medium text-cyan-400/80">03</span>
+              <span className="h-px flex-1 bg-cyan-500/30" />
+              <h2 className="text-xl font-semibold tracking-tight text-zinc-100">Passing Data</h2>
+            </div>
           <p className="mb-8 text-zinc-400">
             Accepts any array. Below are common formats from different ORMs.
           </p>
@@ -283,14 +315,17 @@ export default function DocsPage() {
               <strong className="text-emerald-400">Note:</strong> Paginator does not fetch data. Provide a plain array—use <code className="rounded bg-zinc-800/80 px-1 text-emerald-400">.lean()</code>, <code className="rounded bg-zinc-800/80 px-1 text-emerald-400">.toJSON()</code>, or <code className="rounded bg-zinc-800/80 px-1 text-emerald-400">raw: true</code>.
             </p>
           </div>
+          </div>
         </section>
 
         {/* API Reference */}
         <section id="api-reference" className="mb-20 scroll-mt-24">
-          <div className="mb-4 flex items-center gap-2">
-            <span className="h-px w-8 bg-violet-500/60" />
-            <h2 className="text-xl font-semibold text-zinc-100">API Reference</h2>
-          </div>
+          <div className="overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/50 pl-6 pr-6 pt-6 pb-6 border-l-4 border-l-violet-500">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="font-mono text-sm font-medium text-violet-400/80">04</span>
+              <span className="h-px flex-1 bg-violet-500/30" />
+              <h2 className="text-xl font-semibold tracking-tight text-zinc-100">API Reference</h2>
+            </div>
 
           <h3 className="mb-4 text-lg font-semibold text-zinc-200">
             <code className="rounded bg-violet-950/50 px-2 py-1 text-violet-400">paginate(data, options?)</code>
@@ -342,14 +377,17 @@ export default function DocsPage() {
               </code>
             </pre>
           </div>
+          </div>
         </section>
 
         {/* Examples */}
         <section id="examples" className="mb-20 scroll-mt-24">
-          <div className="mb-4 flex items-center gap-2">
-            <span className="h-px w-8 bg-rose-500/60" />
-            <h2 className="text-xl font-semibold text-zinc-100">Examples</h2>
-          </div>
+          <div className="overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/50 pl-6 pr-6 pt-6 pb-6 border-l-4 border-l-rose-500">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="font-mono text-sm font-medium text-rose-400/80">05</span>
+              <span className="h-px flex-1 bg-rose-500/30" />
+              <h2 className="text-xl font-semibold tracking-tight text-zinc-100">Examples</h2>
+            </div>
 
           <div className="space-y-8">
             <div>
@@ -441,7 +479,7 @@ export default function DocsPage() {
               <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
                 <pre className="overflow-x-auto text-sm leading-relaxed">
                   <code>
-                    <span className="text-violet-400">import</span> {'{ paginate }'} <span className="text-violet-400">from</span> <span className="text-amber-400">&apos;paginator&apos;</span>
+                    <span className="text-violet-400">import</span> {'{ paginate }'} <span className="text-violet-400">from</span> <span className="text-amber-400">&apos;api-paginate&apos;</span>
                     <span className="text-zinc-500">;</span>{'\n\n'}
                     <span className="text-violet-400">const</span> result ={' '}
                     <span className="text-cyan-400">paginate</span>
@@ -455,11 +493,16 @@ export default function DocsPage() {
               </div>
             </div>
           </div>
+          </div>
         </section>
 
         {/* Simulator CTA */}
         <section id="simulator" className="mb-20 scroll-mt-24">
-          <div className="overflow-hidden rounded-2xl border border-emerald-800/40 bg-linear-to-br from-emerald-950/40 to-zinc-950/80 p-8 shadow-xl">
+          <div className="overflow-hidden rounded-2xl border border-emerald-800/40 border-l-4 border-l-emerald-500 bg-linear-to-br from-emerald-950/40 to-zinc-950/80 p-8 shadow-xl">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="font-mono text-sm font-medium text-emerald-400/80">06</span>
+              <span className="h-px flex-1 bg-emerald-500/30" />
+            </div>
             <h2 className="mb-3 text-xl font-semibold text-zinc-100">Try it in the Simulator</h2>
             <p className="mb-6 text-zinc-400">
               See pagination in action—use pre-built fixtures or paste CSV. In your API, use api-paginate in the return (e.g. <code className="rounded bg-zinc-800/80 px-1 text-emerald-400">res.json(paginateFromRequest(...))</code>).
@@ -476,6 +519,7 @@ export default function DocsPage() {
         <footer className="border-t border-zinc-800/60 pt-8 text-center text-xs text-zinc-600">
           api-paginate · array pagination for Node
         </footer>
+        </div>
       </main>
     </div>
   );
