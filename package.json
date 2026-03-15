@@ -1,6 +1,6 @@
 {
   "name": "api-paginate",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Paginate arrays for Node and browsers. Configure once at app entry (app.ts/server.ts); use paginate/paginateFromRequest in routes. Returns JSON with data, meta, and links.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -21,6 +21,7 @@
     "url": "git+https://github.com/Michael-Builds/api-paginate.git"
   },
   "homepage": "https://api-paginate.vercel.app",
+  "docs": "https://api-paginate.vercel.app/docs",
   "bugs": {
     "url": "https://github.com/Michael-Builds/api-paginate/issues"
   },
