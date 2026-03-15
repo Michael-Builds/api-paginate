@@ -52,19 +52,30 @@ npm run web
 npm install paginator
 ```
 
+The package supports both **CommonJS** (`require`) and **ESM** (`import`). Use `require('paginator')` in Node CommonJS and `import { ... } from 'paginator'` in ESM or TypeScript.
+
 ## Usage
 
 ### 1. Configure once at startup
 
 ```javascript
+// CommonJS
 const { configure } = require('paginator');
+
+// ESM / TypeScript
+import { configure } from 'paginator';
+
 configure({ baseUrl: process.env.API_BASE_URL || 'https://myserver.com' });
 ```
 
 ### 2. Use in your return—only route, never baseUrl
 
 ```javascript
+// CommonJS
 const { paginate, paginateFromRequest } = require('paginator');
+
+// ESM / TypeScript
+import { paginate, paginateFromRequest } from 'paginator';
 
 // paginate:
 return res.json(paginate(docs, { route: '/users', current_page: 1, per_page: 20 }));
@@ -75,8 +86,15 @@ return res.json(paginateFromRequest(req, users, { route: '/users', per_page: 15 
 
 ### Express example
 
+Both CommonJS and ESM are supported:
+
 ```javascript
+// CommonJS
 const { paginateFromRequest, configure } = require('paginator');
+
+// ESM / TypeScript
+import { paginateFromRequest, configure } from 'paginator';
+
 configure({ baseUrl: process.env.API_BASE_URL });
 
 app.get('/users', async (req, res) => {
@@ -122,7 +140,9 @@ export async function GET(request) {
 Paginator throws `PaginatorError` when validation fails (invalid data, unsafe `pageParam`, etc.):
 
 ```javascript
-const { paginate, PaginatorError } = require('paginator');
+// CommonJS: const { paginate, PaginatorError } = require('paginator');
+// ESM / TypeScript:
+import { paginate, PaginatorError } from 'paginator';
 
 try {
   return res.json(paginate(docs, { route: '/users', per_page: 20 }));
