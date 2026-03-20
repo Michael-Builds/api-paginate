@@ -1,6 +1,6 @@
 {
   "name": "api-paginate",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Paginate arrays for Node and browsers. Configure once at app entry (app.ts/server.ts); use paginate/paginateFromRequest in routes. Returns JSON with data, meta, and links.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -12,8 +12,27 @@
       "require": "./dist/index.js"
     }
   },
-  "files": ["dist", "README.md"],
-  "keywords": ["pagination", "array", "node", "nodejs", "api", "express", "nextjs", "react", "angular", "json", "res.json", "meta", "links", "configure", "baseUrl"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "pagination",
+    "array",
+    "node",
+    "nodejs",
+    "api",
+    "express",
+    "nextjs",
+    "react",
+    "angular",
+    "json",
+    "res.json",
+    "meta",
+    "links",
+    "configure",
+    "baseUrl"
+  ],
   "license": "MIT",
   "author": "Kabanda Kpanti Michael <michaelkpantiramp@gmail.com> (https://github.com/Michael-Builds)",
   "repository": {
@@ -38,6 +57,6 @@
     "tailwindcss": "^4",
     "tsup": "^8.0.0",
     "typescript": "^5.0.0",
-    "vitest": "^1.0.0"
+    "vitest": "^4.1.0"
   }
 }
