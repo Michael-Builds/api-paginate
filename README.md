@@ -1,12 +1,12 @@
-# Paginator — Web
+# Paginator - Web
 
 Landing page, documentation, and interactive simulator for **api-paginate** (the [npm package](https://www.npmjs.com/package/api-paginate)). Built with Next.js and Tailwind CSS.
 
 ## What’s in this repo
 
-- **Landing** — Marketing page and quick code example
-- **Docs** — Full documentation: installation, usage, options, examples, API reference
-- **Simulate** — Try pagination with ORM-style fixtures or your own CSV; configure route, `per_page`, total records, and see the JSON response and link URLs
+- **Landing** - Marketing page and quick code example
+- **Docs** - Full documentation: installation, usage, options, examples, API reference
+- **Simulate** - Try pagination with ORM-style fixtures or your own CSV; configure route, `per_page`, total records, and see the JSON response and link URLs
 
 ## Prerequisites
 
