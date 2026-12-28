@@ -42,12 +42,12 @@ Then open the simulator at `http://localhost:3001/simulate`. Without fixtures, y
 
 ## Scripts
 
-| Command      | Description                |
-|-------------|----------------------------|
+| Command      | Description                          |
+| ------------ | ------------------------------------ |
 | `pnpm dev`   | Start Next.js dev server (port 3000) |
-| `pnpm build` | Production build            |
-| `pnpm start` | Run production server       |
-| `pnpm lint`  | Run ESLint                  |
+| `pnpm build` | Production build                     |
+| `pnpm start` | Run production server                |
+| `pnpm lint`  | Run ESLint                           |
 
 ## Tech stack
 
