@@ -1,0 +1,8 @@
+packages:
+  - web
+
+# esbuild and sharp ship prebuilt binaries; their install scripts are only an optimisation.
+allowBuilds:
+  esbuild: false
+  sharp: false
+  unrs-resolver: false

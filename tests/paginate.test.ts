@@ -18,7 +18,7 @@ describe('paginate', () => {
   });
 
   it('paginates page 2 with perPage 10', () => {
-    const result = paginate(data, { page: 2, perPage: 10 });
+    const result = paginate(data, { current_page: 2, per_page: 10 });
     expect(result.data).toHaveLength(10);
     expect(result.data[0].id).toBe(11);
     expect(result.meta.current_page).toBe(2);
@@ -36,15 +36,15 @@ describe('paginate', () => {
   });
 
   it('clamps page to valid range', () => {
-    const result = paginate(data, { page: 99, perPage: 10 });
+    const result = paginate(data, { current_page: 99, per_page: 10 });
     expect(result.meta.current_page).toBe(10);
     expect(result.data).toHaveLength(10);
   });
 
   it('generates links when baseUrl provided', () => {
     const result = paginate(data, {
-      page: 2,
-      perPage: 10,
+      current_page: 2,
+      per_page: 10,
       baseUrl: 'https://api.example.com/users',
     });
     expect(result.links.first).toBe('https://api.example.com/users?page=1');
@@ -55,14 +55,14 @@ describe('paginate', () => {
 
   it('appends to existing query params', () => {
     const result = paginate(data, {
-      page: 2,
+      current_page: 2,
       baseUrl: 'https://api.example.com/users?sort=name',
     });
     expect(result.links.next).toContain('sort=name');
   });
 
   it('generates links from path (relative) when baseUrl not set', () => {
-    const result = paginate(data, { page: 2, perPage: 10, path: '/api/users' });
+    const result = paginate(data, { current_page: 2, per_page: 10, route: '/api/users' });
     expect(result.links.first).toBe('/api/users?page=1');
     expect(result.links.prev).toBe('/api/users?page=1');
     expect(result.links.next).toBe('/api/users?page=3');

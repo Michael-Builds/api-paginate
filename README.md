@@ -192,12 +192,13 @@ try {
 From the repository root:
 
 ```bash
-npm install
-npm run build    # build dist (cjs + esm + types)
-npm test         # run tests
+pnpm install
+pnpm build       # build dist (cjs + esm + types)
+pnpm test        # run tests
+pnpm web         # build the package, then run the site on port 3001
 ```
 
-The docs and interactive simulator live in a separate repo (see the **api-paginate-web** repository).
+The docs and interactive simulator live in [`web/`](web). They always use the package code in this repo.
 
 ---
 
