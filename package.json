@@ -50,7 +50,9 @@
     "test:watch": "vitest",
     "demo": "npm run build && npx serve -p 3000",
     "fixtures": "node scripts/generate-fixtures.js",
-    "web": "cd web && npm run dev -- -p 3001"
+    "web": "pnpm build && pnpm --filter web dev -p 3001",
+    "typecheck": "tsc --noEmit",
+    "build:web": "pnpm build && pnpm --filter web build"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -58,5 +60,6 @@
     "tsup": "^8.0.0",
     "typescript": "^5.0.0",
     "vitest": "^4.1.0"
-  }
+  },
+  "packageManager": "pnpm@12.30.1"
 }

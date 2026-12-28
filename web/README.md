@@ -2,7 +2,7 @@
 
 Landing page, documentation, and interactive simulator for **api-paginate** (the [npm package](https://www.npmjs.com/package/api-paginate)). Built with Next.js and Tailwind CSS.
 
-## What’s in this repo
+## What’s in this folder
 
 - **Landing** - Marketing page and quick code example
 - **Docs** - Full documentation: installation, usage, options, examples, API reference
@@ -10,52 +10,32 @@ Landing page, documentation, and interactive simulator for **api-paginate** (the
 
 ## Prerequisites
 
-- Node 18+
-- The app depends on **api-paginate** from npm. To test unreleased changes locally, from the repo root run `npm run build && npm link`, then in `web/` run `npm link api-paginate`.
+- Node 22+ and pnpm
+- The app uses the **api-paginate** code from the root of this repo, not the published version.
 
 ## Deploy to Vercel
 
-1. Push this repo (the full repo with `web/` inside) to GitHub (e.g. `Michael-Builds/api-paginate`).
-2. Go to [vercel.com](https://vercel.com) → **Add New** → **Project** → Import your `api-paginate` repo.
-3. Set **Root Directory** to `web`.
-4. Leave **Install** and **Build** as default (`npm install`, `npm run build`). The app uses the published `api-paginate` package from npm.
-5. Deploy. Your site will be at `https://api-paginate.vercel.app` (or the project name you choose).
-6. The npm package’s **homepage** is set to that URL so the npm page links here.
-
-## Pushing to GitHub
-
-This repo should contain **only the web app**, not the main Paginator package. Always run git commands from inside the **web** directory:
-
-```bash
-cd web
-git add .
-git commit -m "Your message"
-git push origin main
-```
-
-If you run `git push` from the parent (paginator) directory, you’ll push the main package repo instead. Keep the two repos separate: main package (api-paginate) = push from repo root; web app = push from `web/`.
+1. Import the `api-paginate` repo in Vercel.
+2. Set **Root Directory** to `web`. The install and build commands come from `vercel.json`.
 
 ## Getting started
 
-From the **web** directory:
+From the repository root:
 
 ```bash
-# Install dependencies (includes paginator via file:.. when in monorepo)
-npm install
-
-# Run in development
-npm run dev
+pnpm install
+pnpm web
 ```
 
-Open [http://localhost:3000](http://localhost:3000). If you run the app from the monorepo root with `npm run web`, it will use port 3001.
+Open [http://localhost:3001](http://localhost:3001).
 
 ## Simulator and fixtures
 
-The **Simulate** page can load pre-generated fixture data (Mongoose, Prisma, Sequelize, etc.). Those fixtures are produced by the parent repo’s script and live in the parent’s `data/fixtures/` folder. If you’re developing the web app inside the full paginator monorepo, from the **repository root** run:
+The **Simulate** page can load pre-generated fixture data (Mongoose, Prisma, Sequelize, etc.). Those fixtures are produced by a script in the root of this repo. The site reads its own copy in `public/fixtures/`. To generate them again in `data/fixtures/`, run this from the **repository root**, then copy the files across:
 
 ```bash
-npm run fixtures   # generates fixture JSON files
-npm run web        # starts this app on port 3001
+pnpm fixtures   # generates fixture JSON files
+pnpm web        # starts this app on port 3001
 ```
 
 Then open the simulator at `http://localhost:3001/simulate`. Without fixtures, you can still use the simulator by pasting CSV (header + rows).
@@ -64,10 +44,10 @@ Then open the simulator at `http://localhost:3001/simulate`. Without fixtures, y
 
 | Command      | Description                |
 |-------------|----------------------------|
-| `npm run dev`   | Start Next.js dev server (port 3000) |
-| `npm run build` | Production build            |
-| `npm run start` | Run production server       |
-| `npm run lint`  | Run ESLint                  |
+| `pnpm dev`   | Start Next.js dev server (port 3000) |
+| `pnpm build` | Production build            |
+| `pnpm start` | Run production server       |
+| `pnpm lint`  | Run ESLint                  |
 
 ## Tech stack
 
