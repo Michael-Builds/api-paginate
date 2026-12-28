@@ -1,8 +1,12 @@
 node_modules/
 dist/
+.next/
 .cache/
+*.tsbuildinfo
+*.tgz
 *.log
+.env
+.env.*
+!.env.example
 .DS_Store
-
-# Web app lives in its own repo
-web/
+next-env.d.ts
