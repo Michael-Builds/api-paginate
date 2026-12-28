@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useSyncExternalStore, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { paginate, configure } from 'api-paginate';
 import { Header } from '@/components/layout';
 import { AnimatedBackgroundPages } from '@/components/landing/AnimatedBackgroundPages';
@@ -17,7 +17,25 @@ const SIMULATE_LINKS = [
 
 const subscribeNoop = () => () => {};
 
+const CSV_STORAGE_KEY = 'paginator-csv-text';
+
+// Storage can be blocked or full. The simulator still works without it.
+function readSavedCsv(): string {
+  try {
+    return sessionStorage.getItem(CSV_STORAGE_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+function saveCsv(text: string) {
+  try {
+    sessionStorage.setItem(CSV_STORAGE_KEY, text);
+  } catch {}
+}
+
 function SimulateContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   // False while prerendering and hydrating, true in the browser after that
   const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
@@ -33,7 +51,7 @@ function SimulateContent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [syncedQuery, setSyncedQuery] = useState<string | null>(null);
-  const [requestedFixture, setRequestedFixture] = useState<string | null>(null);
+  const [activeData, setActiveData] = useState<string | null>(null);
 
   // Copy the URL params into the form whenever they change
   const query = searchParams.toString();
@@ -60,12 +78,16 @@ function SimulateContent() {
     if (src === 'fixture' || src === 'csv') setSource(src);
   }
 
-  const fixture = source === 'fixture' && dataset ? dataset : null;
-  if (mounted && requestedFixture !== fixture) {
-    setRequestedFixture(fixture);
-    if (fixture) {
-      setLoading(true);
-      setError('');
+  // Switch data when the source or fixture changes, once the URL params are applied
+  const wantedData = source === 'csv' ? 'csv' : `fixture:${dataset}`;
+  if (mounted && syncedQuery === query && activeData !== wantedData) {
+    setActiveData(wantedData);
+    setError('');
+    setLoading(source === 'fixture');
+    if (source === 'csv') {
+      const text = csv || readSavedCsv();
+      setCsv(text);
+      setData(parseCSV(text));
     }
   }
 
@@ -76,7 +98,7 @@ function SimulateContent() {
     if (baseUrl) configure({ baseUrl: baseUrl.trim() });
   }, [baseUrl]);
 
-  const displayData = totalRecords != null && totalRecords > 0
+  const displayData = source === 'fixture' && totalRecords != null && totalRecords > 0
     ? data.slice(0, totalRecords)
     : data;
   const result = paginate(displayData, {
@@ -86,13 +108,23 @@ function SimulateContent() {
   });
 
   useEffect(() => {
-    if (!requestedFixture) return;
-    fetch(`/api/fixtures/${requestedFixture}`)
+    if (!activeData?.startsWith('fixture:')) return;
+    let stale = false;
+    fetch(`/api/fixtures/${activeData.slice('fixture:'.length)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('Fetch failed'))))
-      .then(setData)
-      .catch(() => setError('Failed to load fixture'))
-      .finally(() => setLoading(false));
-  }, [requestedFixture]);
+      .then((rows) => {
+        if (!stale) setData(rows);
+      })
+      .catch(() => {
+        if (!stale) setError('Failed to load fixture');
+      })
+      .finally(() => {
+        if (!stale) setLoading(false);
+      });
+    return () => {
+      stale = true;
+    };
+  }, [activeData]);
 
   const buildPageUrl = (page: number) => {
     const params = new URLSearchParams();
@@ -113,21 +145,19 @@ function SimulateContent() {
   };
 
   const handleLoadCSV = () => {
-    if (source === 'csv' && csv.trim()) {
-      const parsed = parseCSV(csv);
-      setData(parsed);
-      setError(parsed.length ? '' : 'Header + 1 row min');
+    if (!csv.trim()) {
+      setError('Paste CSV first');
+      return false;
     }
+    const parsed = parseCSV(csv);
+    setData(parsed);
+    setError(parsed.length ? '' : 'Header + 1 row min');
+    if (parsed.length) saveCsv(csv);
+    return parsed.length > 0;
   };
 
   const handleRunCsv = () => {
-    if (!csv.trim()) {
-      setError('Paste CSV first');
-      return;
-    }
-    const parsed = parseCSV(csv);
-    if (parsed.length > 0) sessionStorage.setItem('paginator-csv', JSON.stringify(parsed));
-    window.location.href = buildPageUrl(1);
+    if (handleLoadCSV()) router.push(buildPageUrl(1));
   };
 
   if (!mounted) {
