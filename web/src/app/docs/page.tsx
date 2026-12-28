@@ -76,14 +76,14 @@ export default function DocsPage() {
             </div>
             <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
               <code className="text-zinc-300">
-                <span className="text-zinc-600">// ESM / TypeScript</span>{'\n'}
+                <span className="text-zinc-600">{'// ESM / TypeScript'}</span>{'\n'}
                 <span className="text-violet-400">import</span>{' '}
                 <span className="text-cyan-400">&#123; paginateFromRequest &#125;</span>{' '}
                 <span className="text-violet-400">from</span>{' '}
                 <span className="text-amber-400">&apos;api-paginate&apos;</span>
                 <span className="text-zinc-500">;</span>
                 {'\n'}
-                <span className="text-zinc-600">// CommonJS: const &#123; paginateFromRequest &#125; = require(&apos;api-paginate&apos;);</span>{'\n\n'}
+                <span className="text-zinc-600">{"// CommonJS: const { paginateFromRequest } = require('api-paginate');"}</span>{'\n\n'}
                 <span className="text-violet-400">const</span> users ={' '}
                 <span className="text-violet-400">await</span>{' '}
                 <span className="text-cyan-400">User.find</span>
@@ -95,7 +95,7 @@ export default function DocsPage() {
                 <span className="text-cyan-400">paginateFromRequest</span>
                 <span className="text-zinc-500">(req, users, &#123; per_page: 15 &#125;));</span>
                 {'\n\n'}
-                <span className="text-zinc-600">// returns data, meta, links — ready for users</span>
+                <span className="text-zinc-600">{'// returns data, meta, links — ready for users'}</span>
               </code>
             </pre>
           </div>
@@ -115,14 +115,14 @@ export default function DocsPage() {
           <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/80 p-4">
             <pre className="overflow-x-auto text-sm text-zinc-300">
               <code>
-                <span className="text-zinc-600">// CommonJS (Node)</span>{'\n'}
+                <span className="text-zinc-600">{'// CommonJS (Node)'}</span>{'\n'}
                 <span className="text-violet-400">const</span> &#123; paginate &#125; ={' '}
                 <span className="text-violet-400">require</span>
                 <span className="text-zinc-500">(</span>
                 <span className="text-amber-400">&apos;api-paginate&apos;</span>
                 <span className="text-zinc-500">);</span>
                 {'\n\n'}
-                <span className="text-zinc-600">// ESM / TypeScript</span>{'\n'}
+                <span className="text-zinc-600">{'// ESM / TypeScript'}</span>{'\n'}
                 <span className="text-violet-400">import</span> &#123; paginate &#125;{' '}
                 <span className="text-violet-400">from</span>{' '}
                 <span className="text-amber-400">&apos;api-paginate&apos;</span>
@@ -152,7 +152,7 @@ export default function DocsPage() {
               </div>
               <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
                 <code>
-                  <span className="text-zinc-600">// Use .lean() to get plain objects</span>{'\n'}
+                  <span className="text-zinc-600">{'// Use .lean() to get plain objects'}</span>{'\n'}
                   <span className="text-violet-400">const</span> docs = <span className="text-violet-400">await</span>{' '}
                   <span className="text-cyan-400">User.find</span>
                   <span className="text-zinc-500">().lean();</span>{'\n'}
@@ -164,7 +164,7 @@ export default function DocsPage() {
                   <span className="text-cyan-300">route</span>: <span className="text-amber-400">&apos;/users&apos;</span>{'\n'}
                   <span className="text-zinc-400">{'});'}</span>
                   {'\n'}
-                  <span className="text-zinc-600">// result.data, result.meta, result.links</span>
+                  <span className="text-zinc-600">{'// result.data, result.meta, result.links'}</span>
                 </code>
               </pre>
             </div>
@@ -178,7 +178,7 @@ export default function DocsPage() {
               </div>
               <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
                 <code>
-                  <span className="text-zinc-600">// findMany returns plain objects by default</span>{'\n'}
+                  <span className="text-zinc-600">{'// findMany returns plain objects by default'}</span>{'\n'}
                   <span className="text-violet-400">const</span> products = <span className="text-violet-400">await</span>{' '}
                   <span className="text-cyan-400">prisma.product.findMany</span>
                   <span className="text-zinc-500">();</span>{'\n'}
@@ -202,7 +202,7 @@ export default function DocsPage() {
               </div>
               <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
                 <code>
-                  <span className="text-zinc-600">// Use raw: true for plain row objects</span>{'\n'}
+                  <span className="text-zinc-600">{'// Use raw: true for plain row objects'}</span>{'\n'}
                   <span className="text-violet-400">const</span> posts = <span className="text-violet-400">await</span>{' '}
                   <span className="text-cyan-400">Post.findAll</span>
                   <span className="text-zinc-500">({'{'} raw: true {'}'});</span>{'\n'}
@@ -222,7 +222,7 @@ export default function DocsPage() {
               </div>
               <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
                 <code>
-                  <span className="text-zinc-600">// Raw query returns rows; pass array to paginate</span>{'\n'}
+                  <span className="text-zinc-600">{'// Raw query returns rows; pass array to paginate'}</span>{'\n'}
                   <span className="text-violet-400">const</span> rows = <span className="text-violet-400">await</span>{' '}
                   <span className="text-cyan-400">db.raw</span>
                   <span className="text-zinc-500">(</span>
@@ -244,7 +244,7 @@ export default function DocsPage() {
               </div>
               <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
                 <code>
-                  <span className="text-zinc-600">// Any array shape works—id, type, attributes, etc.</span>{'\n'}
+                  <span className="text-zinc-600">{'// Any array shape works—id, type, attributes, etc.'}</span>{'\n'}
                   <span className="text-violet-400">const</span> items = <span className="text-zinc-400">[</span>{'\n'}
                   {'  {'} id: <span className="text-amber-400">&apos;a1&apos;</span>, type: <span className="text-amber-400">&apos;article&apos;</span>, attributes: {'{ title, tags '}{'}'}{'},'}{'\n'}
                   {'  {'} id: <span className="text-amber-400">&apos;a2&apos;</span>, type: <span className="text-amber-400">&apos;comment&apos;</span>, attributes: {'{ body, author '}{'}'}{'}'}{'\n'}
@@ -264,7 +264,7 @@ export default function DocsPage() {
               </div>
               <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
                 <code>
-                  <span className="text-zinc-600">// Parse CSV to array of objects, then paginate</span>{'\n'}
+                  <span className="text-zinc-600">{'// Parse CSV to array of objects, then paginate'}</span>{'\n'}
                   <span className="text-violet-400">const</span> lines = <span className="text-cyan-400">csvText</span>.<span className="text-cyan-400">trim</span>().<span className="text-cyan-400">split</span>(<span className="text-amber-400">&apos;\n&apos;</span>);{'\n'}
                   <span className="text-violet-400">const</span> headers = <span className="text-cyan-400">lines</span>[<span className="text-emerald-400">0</span>].<span className="text-cyan-400">split</span>(<span className="text-amber-400">&apos;,&apos;</span>);{'\n'}
                   <span className="text-violet-400">const</span> data = lines.<span className="text-cyan-400">slice</span>(<span className="text-emerald-400">1</span>).<span className="text-cyan-400">map</span>(line =&gt; {'{'}{'\n'}

@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { Input, Textarea, Dropdown } from '@/components/ui';
-import { SOURCE_OPTIONS, FIXTURES, FIXTURE_ROUTES } from '@/lib';
+import { SOURCE_OPTIONS, FIXTURES } from '@/lib';
 import { FixturePreview } from './FixturePreview';
 
 type SimulateConfigProps = {
@@ -48,7 +48,11 @@ export function SimulateConfig({
   setTotalRecords,
 }: SimulateConfigProps) {
   const [inputStr, setInputStr] = useState(String(per_page));
-  useEffect(() => setInputStr(String(per_page)), [per_page]);
+  const [syncedPerPage, setSyncedPerPage] = useState(per_page);
+  if (syncedPerPage !== per_page) {
+    setSyncedPerPage(per_page);
+    setInputStr(String(per_page));
+  }
 
   return (
     <aside className="space-y-4 rounded border border-zinc-800 bg-zinc-950/50 p-3 sm:p-4">

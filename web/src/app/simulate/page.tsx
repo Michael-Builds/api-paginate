@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, useSyncExternalStore, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { paginate, configure } from 'api-paginate';
 import { Header } from '@/components/layout';
@@ -15,9 +15,12 @@ const SIMULATE_LINKS = [
   { href: '/docs', label: 'Docs' },
 ];
 
+const subscribeNoop = () => () => {};
+
 function SimulateContent() {
   const searchParams = useSearchParams();
-  const [mounted, setMounted] = useState(false);
+  // False while prerendering and hydrating, true in the browser after that
+  const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
 
   const [source, setSource] = useState<'fixture' | 'csv'>('fixture');
   const [dataset, setDataset] = useState('mongoose-users');
@@ -29,9 +32,13 @@ function SimulateContent() {
   const [data, setData] = useState<unknown[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [syncedQuery, setSyncedQuery] = useState<string | null>(null);
+  const [requestedFixture, setRequestedFixture] = useState<string | null>(null);
 
-  useEffect(() => {
-    setMounted(true);
+  // Copy the URL params into the form whenever they change
+  const query = searchParams.toString();
+  if (mounted && syncedQuery !== query) {
+    setSyncedQuery(query);
     const ds = searchParams.get('dataset');
     const base = searchParams.get('baseUrl');
     const r = searchParams.get('route');
@@ -41,7 +48,7 @@ function SimulateContent() {
     if (ds) setDataset(ds);
     if (base) {
       setBaseUrl(base);
-    } else if (typeof window !== 'undefined' && window.location?.origin) {
+    } else if (window.location.origin) {
       setBaseUrl(window.location.origin);
     }
     if (r) setRoute(r);
@@ -51,7 +58,16 @@ function SimulateContent() {
       setTotalRecords(n > 0 ? n : null);
     }
     if (src === 'fixture' || src === 'csv') setSource(src);
-  }, [searchParams]);
+  }
+
+  const fixture = source === 'fixture' && dataset ? dataset : null;
+  if (mounted && requestedFixture !== fixture) {
+    setRequestedFixture(fixture);
+    if (fixture) {
+      setLoading(true);
+      setError('');
+    }
+  }
 
   const currentPage = mounted ? Math.max(1, parseInt(searchParams.get('page') || '1', 10)) : 1;
   const fullBase = baseUrl ? `${baseUrl.replace(/\/$/, '')}${route}` : undefined;
@@ -70,16 +86,13 @@ function SimulateContent() {
   });
 
   useEffect(() => {
-    if (source === 'fixture' && dataset) {
-      setLoading(true);
-      setError('');
-      fetch(`/api/fixtures/${dataset}`)
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error('Fetch failed'))))
-        .then(setData)
-        .catch(() => setError('Failed to load fixture'))
-        .finally(() => setLoading(false));
-    }
-  }, [source, dataset]);
+    if (!requestedFixture) return;
+    fetch(`/api/fixtures/${requestedFixture}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('Fetch failed'))))
+      .then(setData)
+      .catch(() => setError('Failed to load fixture'))
+      .finally(() => setLoading(false));
+  }, [requestedFixture]);
 
   const buildPageUrl = (page: number) => {
     const params = new URLSearchParams();
