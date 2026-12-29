@@ -1,6 +1,6 @@
 {
   "name": "api-paginate",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Paginate arrays for Node and browsers. Configure once at app entry (app.ts/server.ts); use paginate/paginateFromRequest in routes. Returns JSON with data, meta, and links.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
