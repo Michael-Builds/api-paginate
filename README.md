@@ -297,4 +297,4 @@ If `baseUrl` or `path` is provided:
 
 ## License
 
-MIT
+[MIT](LICENSE)
