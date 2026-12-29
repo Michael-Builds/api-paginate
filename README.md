@@ -1,5 +1,9 @@
 # api-paginate
 
+[![npm](https://img.shields.io/npm/v/api-paginate)](https://www.npmjs.com/package/api-paginate)
+[![CI](https://github.com/Michael-Builds/api-paginate/actions/workflows/ci.yml/badge.svg)](https://github.com/Michael-Builds/api-paginate/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/api-paginate)](LICENSE)
+
 Paginate arrays in **Node** (and browsers). In-memory pagination for arrays. Use it in your return when sending data to users—in controllers, API routes, and try/catch blocks. Works with any array, regardless of ORM or database.
 
 Returns JSON with `data`, `meta`, and `links`—ready to send. Configure once, pass only `route`.
